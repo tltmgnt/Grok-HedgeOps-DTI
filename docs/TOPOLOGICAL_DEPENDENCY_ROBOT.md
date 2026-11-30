@@ -207,3 +207,51 @@ Regression fixtures cover gate completeness, patch digest matching,
 revocation, tamper detection, stale checkpoints, sensitive-field omission,
 duplicate handling and consistency with the current robot graph.
 These tests have not yet been executed in the connector environment.
+
+
+## TDR-07: release-readiness checkpoint (2026-11-30)
+
+The dependency-policy checker previously assumed .github/workflows exists.
+It now reviews YAML in both active and paused workflow directories, enforces
+one immutable commit per action across both, and fails if neither contains
+workflow files. No workflow has been enabled or moved.
+
+Focused local validation used Python 3.13.5 and pytest 9.0.2. The following
+four local source copies were verified byte-for-byte against the Git blob
+identifiers on the review branch:
+
+- scripts/repair_history.py: 3ddb064a5080351ed8bb3fcffec539fdef134c25
+- tests/test_repair_history.py: 47cc18e258e28ecd22fc83296d09b4b23b9d029e
+- scripts/check_dependency_policy.py: 9eb80cb4566aa3e97c020c2cbdf730c41adaa1c3
+- tests/test_dependency_policy.py: b6d1dad0204659196eab71b2381fcb36b5b24b15
+
+```sh
+python -m pytest tests/test_dependency_policy.py tests/test_repair_history.py -q -k 'not graph_contract'
+# 15 passed, 1 deselected
+```
+
+The graph-alignment test was excluded because the complete checkout was
+not available in the local runner. These focused tests use synthetic
+fixtures and are not a successful dependency installation or CI result.
+The available runner has uv 0.10.0 rather than the mandated 0.13.5, lacks
+Python 3.10 and 3.12, and cannot resolve github.com directly. No generated
+candidate lockfile or successful matrix evidence exists from this run.
+
+### Release checklist (all remaining items required)
+
+1. Bring the review branch up to date with main using a reviewed merge
+   or rebase; review concurrent Cycle 10+ changes.
+2. In an isolated, credential-free Linux checkout with network access
+   to approved package indexes, install the pinned uv compiler and all
+   three supported Python interpreters; run the documented robot command.
+3. Require candidate-ready-for-review and successful results for every
+   graph node, verify the patch digest, inspect the dependency-only diff,
+   and apply the patch against the recorded base on a separate branch.
+4. Run the complete repository CI policy (including Bandit and publication
+   boundary checks, which are not covered by the robot's pip-audit gates)
+   and provider SDK compatibility checks. Keep operational workflows paused.
+5. Record the fresh evidence and retain a separate ledger head checkpoint.
+   Review the SDK release notes, transitive changes, vulnerability reports,
+   and any additional current-main tests before human merge approval.
+
+This is a partial validation checkpoint, not release authorization.
