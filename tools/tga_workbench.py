@@ -90,7 +90,10 @@ def analyze(model, engine):
 def verify(model, submitted, engine):
     """Bind replay to the current operator model, not just the submitted digest."""
     expected = analyze(model, engine)
-    if submitted != expected:
+    # JSON canonicalization preserves boolean/number distinctions that Python equality does not.
+    def canonical(value):
+        return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    if canonical(submitted) != canonical(expected):
         raise ValueError("Report differs from the current model or was modified")
     result = engine[1].replay(expected["packet"])
     if result.get("reproduced") is not True:
