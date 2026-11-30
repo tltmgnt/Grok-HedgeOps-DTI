@@ -30,14 +30,33 @@ def oracle(routes, report):
     indexes = {name: 1 << i for i, name in enumerate(leaves)}
     masks = [sum(indexes[n] for n in route) for route in routes.values()]
     total = 1 << len(leaves)
-    viable = [any(bits & mask == mask for mask in masks) for bits in range(total)]
-    blocks = [not viable[(total - 1) ^ bits] for bits in range(total)]
+    # Mark every superset of each route mask. This still constructs the full
+    # truth table, independently of the native completion/blocking algorithm.
+    viable = bytearray(total)
+    for mask in masks:
+        free = (total - 1) ^ mask
+        subset = free
+        while True:
+            viable[mask | subset] = 1
+            if subset == 0:
+                break
+            subset = (subset - 1) & free
+    blocks = bytearray(1 - viable[(total - 1) ^ bits] for bits in range(total))
 
     def minimal_sets(values):
-        return sorted([sorted(n for n in leaves if bits & indexes[n])
-                       for bits, value in enumerate(values) if value and
-                       all(not values[bits ^ bit] for bit in indexes.values() if bits & bit)],
-                      key=lambda s: (len(s), s))
+        result = []
+        for bits, value in enumerate(values):
+            if not value:
+                continue
+            remaining = bits
+            while remaining:
+                bit = remaining & -remaining
+                if values[bits ^ bit]:
+                    break
+                remaining ^= bit
+            else:
+                result.append([n for n in leaves if bits & indexes[n]])
+        return sorted(result, key=lambda s: (len(s), s))
 
     for key, expected in (("minimal_completion_sets", minimal_sets(viable)),
                           ("minimal_blocking_sets", minimal_sets(blocks))):

@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Operational optimization:** [Cycle 8 performance and recovery](docs/OPERATIONAL_OPTIMIZATION_CYCLE8.md) — measured local release efficiency and failure-safe publication.
+
 **Offline release preview:** [Cycle 7 packaging and security boundaries](docs/ENTERPRISE_RELEASE_CYCLE7.md) — deterministic synthetic ZIP and exact replay without deployment.
 
 **Enterprise assets:** [Cycle 6 due diligence and asset inventory](docs/ENTERPRISE_ASSET_CYCLE6.md) — committed-tree evidence, dependency review and remaining clearance obligations.

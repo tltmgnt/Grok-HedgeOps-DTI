@@ -79,10 +79,18 @@ def verify(path, mathos_root):
 
 
 def write_new(path, data):
-    # Exclusive creation: no overwrite or following an existing symlink.
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'wb') as stream:
-        stream.write(data)
+    # Stage in the same trusted directory; publish only a complete file.
+    # Hard-link creation is exclusive and does not replace existing targets.
+    path = Path(path)
+    fd, staging = tempfile.mkstemp(prefix='.remetheon-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(staging, path)
+    finally:
+        os.unlink(staging)
 
 
 def main():
