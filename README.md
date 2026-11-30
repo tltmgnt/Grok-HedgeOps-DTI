@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Manual local TGA × MathOS:** [Three-tab workbench](docs/TGA_MATHOS_WORKBENCH.md) — map, exact gap analysis and native MathOS replay without paid APIs or scheduled Actions.
+
 
 Experimental temporal intelligence and strategic hedge-operations decision-support framework.
 
