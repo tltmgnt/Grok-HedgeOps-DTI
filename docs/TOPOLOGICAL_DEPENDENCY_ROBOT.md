@@ -255,3 +255,55 @@ candidate lockfile or successful matrix evidence exists from this run.
    and any additional current-main tests before human merge approval.
 
 This is a partial validation checkpoint, not release authorization.
+
+
+## TDR-09: integrated verification evidence (2026-11-30)
+
+Synchronization PR #113 integrated pinned main 6d468f4fa567b0338843b8e92e886d0b38f721cb
+into the draft TDR review branch at 46b12c9fdda0859d00a5f2f303ab3fde42b1e510.
+All four incoming Cycle 13 files matched their source Git blobs. All 21
+HedgeOps input pins declared by tools/unified_verification.py matched the
+integrated commit's corresponding file blobs. This checks source identity,
+not the execution of the full unified acceptance profiles.
+
+Fresh local source-slice execution on Python 3.13.5:
+- Dependency-policy suite: 10 passed.
+- Repair-history suite: 5 passed; graph-alignment test deselected.
+- Unified verification runner boundary suite: 5 passed, zero skips.
+- Total: 20 passed, zero failed, one deselected.
+
+The four TDR-07 source/test blobs listed above still match this integrated
+commit. The two additional local files were verified by git hash-object:
+- tools/unified_verification.py: ab303a39e1f585dbd7080dd97fb4b4c35da2d9f4
+- tests/test_unified_verification.py: 742f1a47a826d4cb56555ca1175f483d8185496e
+
+Commands executed from separate trusted local source slices:
+```sh
+python -m pytest tests/test_dependency_policy.py tests/test_repair_history.py -q -k 'not graph_contract'
+python -m unittest discover -s tests -p test_unified_verification.py -v
+```
+
+The existing Cycle 13 historical profile results (87 baseline and 92 local
+patch candidate executions, plus five runner tests) are not fresh TDR-09
+profile execution results. The exact synthetic archive and complete
+MathOS/HedgeOps source slices are unavailable locally.
+
+### Independent release evidence lanes
+
+1. Dependency candidate: run TDR with uv==0.13.5 and Python 3.10/3.12/3.13.
+   Require fresh successful gates, matching evidence/patch digests, review
+   generated dependencies and execute complete CI/security policy.
+2. Unified scoped acceptance: follow docs/UNIFIED_VERIFICATION_CYCLE13.md
+   with the exact synthetic archive and trusted MathOS baseline and local
+   candidate. Keep its pinned source hashes and HOLD decision intact.
+   This is a scoped regression check, not a dependency installation test.
+3. Independent review: preserve all native proof, commercial and operator
+   authorization boundaries. Neither lane waives the other or grants
+   commercial, trading or production approval.
+
+The inspected manifest still declares openai>=3.42.1,<4; both reviewed
+locks still pin openai==3.46.0. The development lock retains separate
+filelock pins for Python below 3.11 and Python 3.11+. No target 3.57.0
+lockfiles have been generated. The runner still lacks uv 0.13.5,
+Python 3.10/3.12 and direct GitHub DNS access; no packages were installed
+or workflows activated. PR #104 remains a draft. Deployment HOLD.
