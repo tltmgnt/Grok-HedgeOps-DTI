@@ -1,0 +1,1841 @@
+{
+  "schema": "enterprise-tree-inventory/1",
+  "date": "2026-11-30",
+  "scope": "GitHub recursive tree metadata at exact commits; selected paths and declared dependency counts, not license or vulnerability clearance.",
+  "repositories": [
+    {
+      "repository": "tltmgnt/MathOS",
+      "revision": "6fd704460f6db1f028ce65cf4e56aea6961910b3",
+      "tree": "d3d51c4788c05a2e2d1116b64921f99dd27bc0fe",
+      "tracked_blobs": 2116,
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "review_state": "UNVERIFIED"
+        }
+      ],
+      "requirements": [
+        {
+          "path": "apps/tect_x_faculty_review/requirements-dev.txt",
+          "git_blob": "656a16ec409682ef0b4463a628eb0c98ffd8e67e",
+          "bytes": 49,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 2,
+          "distinct_names": 2,
+          "sha256_hash_lines": 0
+        },
+        {
+          "path": "apps/tect_x_faculty_review/requirements.txt",
+          "git_blob": "70976de6fd49d54871c012554737bbf94673465a",
+          "bytes": 39,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 2,
+          "distinct_names": 2,
+          "sha256_hash_lines": 0
+        },
+        {
+          "path": "requirements-research.txt",
+          "git_blob": "0fbab645611d3703b778ae0d439f1e590471e10b",
+          "bytes": 257,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 2,
+          "distinct_names": 2,
+          "sha256_hash_lines": 0
+        },
+        {
+          "path": "requirements.txt",
+          "git_blob": "f7333a2fc40118d029e062259726e8362aed5786",
+          "bytes": 18,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 1,
+          "distinct_names": 1,
+          "sha256_hash_lines": 0
+        }
+      ],
+      "assets": [
+        {
+          "path": "apps/tect_x_faculty_review/source/ResearchOS_TECT_X_Standalone_Zeta_TDA_Curriculum.docx",
+          "git_blob": "19793ee9d2f00e23b79fb6a490231de3f0883d48",
+          "bytes": 37229,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "benchmarks/r3b/disclosure_inventory.csv",
+          "git_blob": "1e5fea131532b798d3a57d1f57784f125a1cfaaa",
+          "bytes": 287,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/proof-analysis/Professional_Mathematical_Review_v3.docx",
+          "git_blob": "767802878f99630f1cf4fa006234775dbf31aa6c",
+          "bytes": 44662,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/BREAKTHROUGH_PROTOCOL.docx",
+          "git_blob": "bc2d1c12a79acc91f1e2c90f23715a00659a1be2",
+          "bytes": 6529,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/BSD-B004.docx",
+          "git_blob": "e2482e1c3ef66101369c8fe28c6a449d44ea8778",
+          "bytes": 6167,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/BSD-B005.docx",
+          "git_blob": "35ee045715c32ab68bb00de6070aa2d617d32b8e",
+          "bytes": 5285,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/BSD-B006.docx",
+          "git_blob": "72a6fb2520d72db8a81595f6e209234398a9f2fa",
+          "bytes": 5958,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/NS-B001.docx",
+          "git_blob": "4df1a36cb2d318d7493cbd9c24b994debb0dc3a1",
+          "bytes": 5037,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/NS-B002.docx",
+          "git_blob": "f853f6577d4beba286224c458442884267ab4a46",
+          "bytes": 5003,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/NS-B003.docx",
+          "git_blob": "ca46fc27bf4ce0ee40f402d80065f9e59fde0f89",
+          "bytes": 4884,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/PNP-B004.docx",
+          "git_blob": "9bdfad2a3ecda477fd08901cca1057f2fecd6f68",
+          "bytes": 4692,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/PNP-B005.docx",
+          "git_blob": "746f6e989c8a89a14e8f816ccd1c230a4ff83a7b",
+          "bytes": 4575,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/PNP-B006.docx",
+          "git_blob": "e87c36f10d99a5ae69570443cb9ee2264b3768a2",
+          "bytes": 4201,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/RH-B001.docx",
+          "git_blob": "72a5417c45dc5a92f9df7f807a830e007bc1bd9c",
+          "bytes": 4621,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/RH-B002.docx",
+          "git_blob": "c36350384b7ace7c32689f1fabb9d48f25e2f9a5",
+          "bytes": 6063,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/breakthrough/RH-B003.docx",
+          "git_blob": "1b919918c7d4496989ff5a093bc5270e64f4ed09",
+          "bytes": 4584,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/BSD/BSD-001.docx",
+          "git_blob": "b7a3f512ea31011c0df53e8d1faf180ddbc69482",
+          "bytes": 3230,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/BSD/BSD-002.docx",
+          "git_blob": "a1350dea08b1b7358086cb1d74adc1f5e2625c77",
+          "bytes": 3138,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/BSD/BSD-003.docx",
+          "git_blob": "1f65fb25fdb71485787d2432b1deffb88a9d5ceb",
+          "bytes": 3218,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/HODGE/HODGE-001.docx",
+          "git_blob": "06bf138411e3e4d588eb23365371c77fc622f089",
+          "bytes": 3279,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/HODGE/HODGE-002.docx",
+          "git_blob": "73c643e7d0489e367961671a16177446728f4698",
+          "bytes": 3347,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/HODGE/HODGE-003.docx",
+          "git_blob": "86fbfb655dd457bcd6189c45ad8b835e67cb56c0",
+          "bytes": 3556,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/NS/NS-001.docx",
+          "git_blob": "5f1e472eb4f1ef991c517984a44fb567af9f0868",
+          "bytes": 3263,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/NS/NS-002.docx",
+          "git_blob": "9625908785f2881d033a550697a99ae6410d61ce",
+          "bytes": 3199,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/NS/NS-003.docx",
+          "git_blob": "350700030193d774defb11fb81ca4844a0f52f74",
+          "bytes": 3361,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/PNP/PNP-001.docx",
+          "git_blob": "0a06fd387b3a5d43c1afed94c3b512f13d326a19",
+          "bytes": 3385,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/PNP/PNP-002.docx",
+          "git_blob": "cdd37ebb3af9485dfcf5f937598ba7dea9514d23",
+          "bytes": 3090,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/PNP/PNP-003.docx",
+          "git_blob": "981ea6e77e0b6409d86bb3e3546ce6bb685d655d",
+          "bytes": 3560,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/POINCARE/POINCARE-001.docx",
+          "git_blob": "23250dc6d7319e9020a16a52ba3779f52af99651",
+          "bytes": 3551,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/POINCARE/POINCARE-002.docx",
+          "git_blob": "65b26cdcd87537ae6ce526209599aac811382623",
+          "bytes": 3222,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/POINCARE/POINCARE-003.docx",
+          "git_blob": "378fb9fbb504b721964f90a0ebf110f3b4d59d72",
+          "bytes": 3686,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/RH/RH-001.docx",
+          "git_blob": "f9c7e35fa29c5377ea423677e4dc864f71d810dd",
+          "bytes": 3339,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/RH/RH-002.docx",
+          "git_blob": "e5b367b91a08739adef807497414fab469e9529c",
+          "bytes": 3234,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/RH/RH-003.docx",
+          "git_blob": "a3694f2cd34aa8dde3fca9c9a19d56d48d4f8f77",
+          "bytes": 3344,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/YM/YM-001.docx",
+          "git_blob": "d336a6474f2a75e4542085a7562e610b52948226",
+          "bytes": 3305,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/YM/YM-002.docx",
+          "git_blob": "ca0b9d609231b14d9d593e59ebcf5d1e75319fed",
+          "bytes": 3103,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/papers/millennium/docx/YM/YM-003.docx",
+          "git_blob": "92ec9ced297f1645ff0fb4e3e8ced208a934cdd7",
+          "bytes": 3174,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/tga-universal/TGA-U001.docx",
+          "git_blob": "3b3c625dba72033e7d9144ceea9a060a1543b230",
+          "bytes": 9151,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/tga-universal/TGA-U002-HODGE.docx",
+          "git_blob": "e654f90d40a0941956ae25d033520c1e7172b03b",
+          "bytes": 5579,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/tga-universal/TGA-U002-RH.docx",
+          "git_blob": "2a23dc55d438cfab07bb63e97dd48bad4417d10e",
+          "bytes": 6068,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": "docs/research/tga-universal/TGA-U003.docx",
+          "git_blob": "662fc63613b633dba4aff9f7405eec2a5d6b5de9",
+          "bytes": 7606,
+          "review_state": "UNVERIFIED"
+        }
+      ],
+      "active_workflows": [
+        {
+          "path": ".github/workflows/academy-quality.yml",
+          "git_blob": "2860f93811fc3308c35fc082a48bcebbf00bbdf4",
+          "bytes": 1269,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/agentic-clay-research.yml",
+          "git_blob": "7ec344a4df8dd96c6260a82bc5e02c5a22f7f19e",
+          "bytes": 5542,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/arithmetic-followup.yml",
+          "git_blob": "2333ed9095f0a3b3a32991d468eb796c024f094f",
+          "bytes": 3895,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/breakthrough-completion.yml",
+          "git_blob": "54a4f41a095d346f81c1a16be0c94c13e0309fa6",
+          "bytes": 1595,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/breakthrough-papers.yml",
+          "git_blob": "2c4cbf1f65ab6926f706cec2304b6fae4d981fd3",
+          "bytes": 1099,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/bsd-inert-007.yml",
+          "git_blob": "486ccb7cded148557bc913192566455b8a1d61d3",
+          "bytes": 2620,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/bsd-rank-two-family.yml",
+          "git_blob": "98c7e626bd69e01c8996f54a3b31a1b30b477421",
+          "bytes": 1064,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/bsd-route-matrix.yml",
+          "git_blob": "53bfa46d708fff38830a30011062334d0117dc9e",
+          "bytes": 1085,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/commercialization-readiness.yml",
+          "git_blob": "ad6e32fbb2e65766fd6700df5d08e5782e493b9e",
+          "bytes": 3296,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/competitive-gaps.yml",
+          "git_blob": "4de1a672f564a76be60b6e6c1967c5331b691325",
+          "bytes": 3122,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/curriculum.yml",
+          "git_blob": "20dee5b39752f002355b6677bcf9d23681fe53fe",
+          "bytes": 1481,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/discovery-release.yml",
+          "git_blob": "be8debab3c1d5f19f920b481211ab898d240c8ff",
+          "bytes": 2071,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/discovery.yml",
+          "git_blob": "5617155ae87bcd57d304beca404b1e80f0bb3836",
+          "bytes": 1033,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/efo-integration-tests.yml",
+          "git_blob": "1ee3bedad0c6d35148ce130f758866bf21c4bb83",
+          "bytes": 650,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/efo-tests.yml",
+          "git_blob": "6b2eed22ab6b9084f6db25fc9240bdcbbedb55f4",
+          "bytes": 657,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/evidence-gap.yml",
+          "git_blob": "9275d5e63622a3efe4ef5e430e2684f7108f95ee",
+          "bytes": 1086,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/firstproof-adapter.yml",
+          "git_blob": "2f37f48117088e9cff9ef99e183de567d7366e1c",
+          "bytes": 523,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/hodge-diagonal-006.yml",
+          "git_blob": "585de0b8a0898be9a722eedfa3e1d82ef32b4594",
+          "bytes": 2407,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/lean-benchmark.yml",
+          "git_blob": "b0dbd35def348ba980b66a9544fce95ec072cd30",
+          "bytes": 1663,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/lean-first-claims.yml",
+          "git_blob": "d496a0c4a403e476a6414a9bb7f550c24bb69479",
+          "bytes": 2653,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/live-prover-trials.yml",
+          "git_blob": "8fd100fd55c88bfbb6f8e1480946f519a4855def",
+          "bytes": 3508,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mathlib-theorems.yml",
+          "git_blob": "7b16c1c85ecff596447ad3d3fd832a1f781abb12",
+          "bytes": 76012,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mathosx-code-proposals.yml",
+          "git_blob": "7ac1c5670a736f57d00ff0c58b27b5fdde3825bf",
+          "bytes": 2446,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mathosx-prover-ci.yml",
+          "git_blob": "a2648ee5765265e7525e45af7b84b80defbc9f83",
+          "bytes": 1140,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/memory-verify.yml",
+          "git_blob": "97fdcada4e6c9bf899494c1394ac41b1a7f9ae8d",
+          "bytes": 9668,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle1.yml",
+          "git_blob": "e1fa9a0dd5f8678856a8133b6545a263ab265241",
+          "bytes": 1225,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle2.yml",
+          "git_blob": "a9f6e34c83a7c0b3886c0b7d0434053110012968",
+          "bytes": 1235,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle3.yml",
+          "git_blob": "8a3db7f79709c334c1e4aa4b9e935b8868dc3ebc",
+          "bytes": 1240,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle4.yml",
+          "git_blob": "5825c6937d8fbf2a078a1eabadc34cdb8a96961f",
+          "bytes": 1230,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle5.yml",
+          "git_blob": "a39a3d007feb05090e084dfa2e857cfae1c1384f",
+          "bytes": 1251,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-cycle6.yml",
+          "git_blob": "3ddae109361046250d93aaa1b49b1065d448ae60",
+          "bytes": 1233,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-breakthrough-focus.yml",
+          "git_blob": "04333ba74478f5774f2d2fe1bbf3b7d39d37d1f4",
+          "bytes": 2126,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-docx-library.yml",
+          "git_blob": "5feca7a5f5211430c1708fd99df71a2a0e80e73f",
+          "bytes": 1113,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-followup-papers.yml",
+          "git_blob": "6c31a3a91427b80eef9b2e770abacdfec3128a58",
+          "bytes": 1299,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-followup-round5.yml",
+          "git_blob": "584297ab43339a904d6f2abaa1118799ff86316f",
+          "bytes": 863,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-omega.yml",
+          "git_blob": "98904684911729a70f3c5475ad623329af39c4ef",
+          "bytes": 3065,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-research-tests.yml",
+          "git_blob": "8f22fef215f34e927e58d5a763b6c596be5871bd",
+          "bytes": 12916,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-round2.yml",
+          "git_blob": "ea950d7b3aac325dff89fd828d50c1ae075aa82f",
+          "bytes": 1170,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/millennium-round3.yml",
+          "git_blob": "1643aa0d2b61ac1537ae1662bdab6255acfddc82",
+          "bytes": 1169,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-adaptive.yml",
+          "git_blob": "f3f25ee234bac0fdd4ea804e864048a7b53ae63a",
+          "bytes": 1408,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-arbitrate.yml",
+          "git_blob": "65faa29fd9330c0a49e3e1342b4dac19ce6a183e",
+          "bytes": 1436,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-archive.yml",
+          "git_blob": "b8d17aa0bdfbe6375615865a9ab07adcdafb5a2e",
+          "bytes": 1526,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-blocks.yml",
+          "git_blob": "0f266e9f321f971b48e3a0730c540c81447e800e",
+          "bytes": 1508,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-boundproof.yml",
+          "git_blob": "5dd279affec885335bdb3f05d72bba47d51955d9",
+          "bytes": 1983,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-cas.yml",
+          "git_blob": "a8814d78454ef28bac5d5febbd263c53ed697307",
+          "bytes": 1847,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-certify.yml",
+          "git_blob": "18285405c3d97da3a468ee907160ea7ea4010928",
+          "bytes": 1396,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-compact.yml",
+          "git_blob": "94391208ad3c16fbe02250dceff74fe553c8d046",
+          "bytes": 1710,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-compose.yml",
+          "git_blob": "a7ba4e029a12ce56e22ea0e28460f8b21230f75f",
+          "bytes": 1628,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-curriculum.yml",
+          "git_blob": "233258a039701b32a9700bbd62709ede0013a397",
+          "bytes": 1597,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-dense.yml",
+          "git_blob": "c4adf8f95213c721fc58a6e5a4b5cbec22c2ec6e",
+          "bytes": 1602,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-dispatch.yml",
+          "git_blob": "ceefc1dea9b0665593dd477d6de5376070fdf131",
+          "bytes": 1348,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-evolution.yml",
+          "git_blob": "bd7c146c9f278549ed5952797ff489ad02c794b4",
+          "bytes": 2191,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-fork.yml",
+          "git_blob": "1d93c3b5f7e61ae09bc2f6f50a68ffd9a4c90846",
+          "bytes": 1566,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-formal.yml",
+          "git_blob": "ed13b93643e3c83b0432524885395f1bcd28077b",
+          "bytes": 1578,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-gap-agent.yml",
+          "git_blob": "2debfa9646e93423ae24a2602d92ae3ed900516f",
+          "bytes": 1496,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-indexed.yml",
+          "git_blob": "6489ebfb9ffd1f9b27dedfa977992f5e664feca0",
+          "bytes": 1368,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-lean.yml",
+          "git_blob": "92c1d0c4b1dad8dc63fb68340f2ca105bbe29b22",
+          "bytes": 1629,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-localverify.yml",
+          "git_blob": "0f04690108ef0947a1df4ce2cabc67ca9c3f0145",
+          "bytes": 1750,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-material.yml",
+          "git_blob": "acea300102089f9f9f95771e27f1a4d3c041c977",
+          "bytes": 1726,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-meta.yml",
+          "git_blob": "6c61a6d3adb34592354a1a50f53adda15391a14d",
+          "bytes": 1519,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-migrate.yml",
+          "git_blob": "b732bb14764e94cb9acc5d96ff9de8a96e4d06ad",
+          "bytes": 1297,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-owned.yml",
+          "git_blob": "2ea4e5e84af008843670328380c517a463b43674",
+          "bytes": 1772,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-portable.yml",
+          "git_blob": "65c7bd93a506feb70511ba5a669d60f24453743c",
+          "bytes": 1640,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-precommit.yml",
+          "git_blob": "f6dfd2c280ea57f62964e56da2c08f4dd822a56d",
+          "bytes": 1519,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-proofarbitrate.yml",
+          "git_blob": "6c35e5e76283170a5af5f71131af0b44416aea12",
+          "bytes": 2397,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-proofeconomics.yml",
+          "git_blob": "eef87fc38cb3edea74c0825989580367b06e866e",
+          "bytes": 1840,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-proofguard.yml",
+          "git_blob": "1347e63b9fa0064cf96867e72ce66269ed0f6805",
+          "bytes": 2483,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-rational.yml",
+          "git_blob": "5d430c193d0ceb107951c405f87c8941b355d69b",
+          "bytes": 1636,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-release.yml",
+          "git_blob": "4d71d5b7783103c4c8d5e16901a969e050daf31b",
+          "bytes": 1688,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-replay.yml",
+          "git_blob": "17e6244b43432f4bfb3126260c25d815fe1a5a9f",
+          "bytes": 1762,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-routed.yml",
+          "git_blob": "5b6741d625ffd138eb18809321e26349ec315885",
+          "bytes": 1593,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-scenario.yml",
+          "git_blob": "ab1b9de7a45b3df0d5f52dce6a7835eccb995c33",
+          "bytes": 1710,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-separator.yml",
+          "git_blob": "08e913b89b8f7ab64face4046ae3b00d7ae1bcce",
+          "bytes": 1369,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-service.yml",
+          "git_blob": "b9d2cbc74a38c7a522e08c234a41435a4724ecf8",
+          "bytes": 1619,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-share.yml",
+          "git_blob": "62da971b4ce0a09ab9e0a50cac3b09d1993f6286",
+          "bytes": 1944,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-singlepass.yml",
+          "git_blob": "6424d9076e4410999efe2ce2c199458ec55efb31",
+          "bytes": 1965,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-state.yml",
+          "git_blob": "c7f84f818a7ccdd48f940c0774e34d64245d3c77",
+          "bytes": 1139,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-stream.yml",
+          "git_blob": "3c0c930525b9d0f8a062114dea0fc1d0090d6cfd",
+          "bytes": 1562,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-synthesis.yml",
+          "git_blob": "6bc18aa9f2b78bf8a3de8664d36908ee42e850df",
+          "bytes": 1774,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-system.yml",
+          "git_blob": "fe6890e1d4e8194f37712f497fc31be854fd22c3",
+          "bytes": 1952,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-tape.yml",
+          "git_blob": "a101e36351b45769d2b4ba2d09693020f908a920",
+          "bytes": 1856,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-temporal.yml",
+          "git_blob": "66319dfe14867b48340b080800bbfb2253a90934",
+          "bytes": 1466,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-topology-reference.yml",
+          "git_blob": "8576aeae5578c2ae3325288b249659bc324a6227",
+          "bytes": 576,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-unified.yml",
+          "git_blob": "8b8dd49d2ac81f5d4d47adf6758729426a79b50c",
+          "bytes": 1723,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-upgrade.yml",
+          "git_blob": "e784b64098e465a18f397daf3a5930c606d1f9a8",
+          "bytes": 1103,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/mra-x-world.yml",
+          "git_blob": "46e308c47139533fc739344e9d0b3eea81f3f0ac",
+          "bytes": 1702,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pea-assurance.yml",
+          "git_blob": "2a580da668ae3f33c078f7a7a08b49e048179581",
+          "bytes": 937,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-adaptive-decision-v16.yml",
+          "git_blob": "8a0a8bc48a0ce908c92e5df6a2a31589e8859c6a",
+          "bytes": 2782,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-adaptive-separators.yml",
+          "git_blob": "5a8f7c3a31bbc2d2ea9507f1846445dce604b174",
+          "bytes": 1406,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-affine-projected.yml",
+          "git_blob": "7cacda617e1ef2f134340afbdf0da63b7a2d274e",
+          "bytes": 3215,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-analogy.yml",
+          "git_blob": "bde3ec90ce6fe4e9fe277e6622d39c7e819c56ac",
+          "bytes": 3859,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-asymptotic-frontier.yml",
+          "git_blob": "0914080f1fee9e69f59b63deb1db21e97836bf25",
+          "bytes": 2647,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-boolean-lift.yml",
+          "git_blob": "169b9dd483d5b98d82a772570e13dec28a60cc8a",
+          "bytes": 3433,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-bucket-cdcl.yml",
+          "git_blob": "073cde12068c35a59fa5dd0d00a63779918cc661",
+          "bytes": 3391,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-certified-learning.yml",
+          "git_blob": "9f045e51ce301dee9d52509f9e456e66317f988b",
+          "bytes": 3170,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-characteristic.yml",
+          "git_blob": "093602313b582269e737eb59785e3c8f78601ad8",
+          "bytes": 1713,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-color-domain.yml",
+          "git_blob": "5ea129fa5f0db5a0fb639ea49a01b90250d48619",
+          "bytes": 3497,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-coloring-repair.yml",
+          "git_blob": "74244104549eb026ce235f87b5ad727646538170",
+          "bytes": 3063,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-complexity-barriers.yml",
+          "git_blob": "e7975e6856688a2cf6c57bec22d9b24c7d1c6c37",
+          "bytes": 2435,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-compositional-frontier.yml",
+          "git_blob": "2c5ce46cfbdc3809f9faa73915d7ec4ffb635c3a",
+          "bytes": 2656,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-conflict-learning.yml",
+          "git_blob": "86109baede273813c9f4c6a72b614eaef37d6849",
+          "bytes": 3091,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-conjecture-refinement.yml",
+          "git_blob": "32b0383842494e400b267f3fcf0c3ee0a6298d38",
+          "bytes": 2385,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-constraint-algebra.yml",
+          "git_blob": "970971f712fc80ecbd473d992baabfb890adc844",
+          "bytes": 2638,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-convergence.yml",
+          "git_blob": "fa9e6fdde34d8286b9f4792faacaf55d5f41855e",
+          "bytes": 2561,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-cross-model.yml",
+          "git_blob": "2e1fa2aeee0b020095dde2cfa389c11689df07d1",
+          "bytes": 2358,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-degree-closure.yml",
+          "git_blob": "393ccf196ad28f6bb45e8d4e2a1c00d8fad39d2b",
+          "bytes": 3645,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-domain-first.yml",
+          "git_blob": "ab1766040126199d6ccc574fd4a2fc00e3666d41",
+          "bytes": 3576,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-dual-degree.yml",
+          "git_blob": "c73724c3b40f5b84cbe5787a07caf804ace83599",
+          "bytes": 1819,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-evidence-audit.yml",
+          "git_blob": "62b5393bbfdc20f29c758db58bb156ae3c8546b6",
+          "bytes": 1591,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-evidence-scheduler.yml",
+          "git_blob": "ae92ccdb85106e3be4cbec0158fb5a4eb607a397",
+          "bytes": 1896,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-expander-size.yml",
+          "git_blob": "840115168b0f5f3838591d186348512f827fa92b",
+          "bytes": 1478,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-external-satlib.yml",
+          "git_blob": "0021d35dc5e64cf7442185de049365b0f9188e45",
+          "bytes": 2595,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-failure-synthesis.yml",
+          "git_blob": "dd8cc3ffe5758612953a86a8faea66735cb1275e",
+          "bytes": 2311,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-field-portfolio.yml",
+          "git_blob": "ed0b0e10415b0eb98fc651b444f7c28a54296bc2",
+          "bytes": 1794,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-focused-sat.yml",
+          "git_blob": "7ab17f19e8daaf84eaafefb505cdbb0e3b0d3558",
+          "bytes": 3624,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-generalized-escape.yml",
+          "git_blob": "95ee1d86a15a1d893264aac6f51c76453dae7a97",
+          "bytes": 1990,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-growing-width.yml",
+          "git_blob": "68e1f31b625059cb31589014b350246d606a8360",
+          "bytes": 2389,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-guided-inference.yml",
+          "git_blob": "5ed051f63ea1a363e3ec47190339613cee730804",
+          "bytes": 3955,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-hall-structural.yml",
+          "git_blob": "b11a071f435eb8b896ac015250620b0131cc4619",
+          "bytes": 2915,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-hypothesis-obligations.yml",
+          "git_blob": "88c71881f4aac3868bc6ac7adcb1e839bb0914df",
+          "bytes": 2937,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-hypothesis-synthesis.yml",
+          "git_blob": "3de950bcc8e97204eddf6b9de07fa6ebd5575740",
+          "bytes": 3071,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-incremental-xor.yml",
+          "git_blob": "1f1b84999c534131e134ecb668b3929ef31c0895",
+          "bytes": 3353,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-indexed-rup.yml",
+          "git_blob": "88011ada90db5615794508f6cf4959ea6a3746b4",
+          "bytes": 3303,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-inference-complexity.yml",
+          "git_blob": "c2b75fa360d085f64784ad848619de3c6dacdb4f",
+          "bytes": 2494,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-knowledge-library.yml",
+          "git_blob": "88614eba6e4f2bdfeb7a65514860029dee302616",
+          "bytes": 3569,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-learned-routing-v19.yml",
+          "git_blob": "0f21d94cc3a331ca3dedf440334b74360a277b8c",
+          "bytes": 2418,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-multicharacteristic.yml",
+          "git_blob": "5cbf1a44c56fae5f7c3d8cc4c5baccc180c8c9e3",
+          "bytes": 1938,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-native-xor.yml",
+          "git_blob": "a03f67d76d4685670b0a829db92fd606bb1b3585",
+          "bytes": 3119,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-outcome-engine.yml",
+          "git_blob": "0a0f2cae474c651ea7534261069b6bd07988fb20",
+          "bytes": 1529,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-overlap.yml",
+          "git_blob": "192b8258efbadcf17d97bf59c0ebf0bea06c6f9d",
+          "bytes": 8143,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-abstraction.yml",
+          "git_blob": "62542808434e6a837fef4014b4b85fb2e163afeb",
+          "bytes": 3226,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-ablation.yml",
+          "git_blob": "2641b18f63ba1eefca12b5f4e24ac3e701468638",
+          "bytes": 2077,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-adaptive.yml",
+          "git_blob": "bf6594bc25bdad6e54e761db87373e8d22efefbe",
+          "bytes": 2649,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-admission.yml",
+          "git_blob": "7ab4ecd0c675023628140ad8f1326b471b39aea9",
+          "bytes": 2329,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-budget-scheduler.yml",
+          "git_blob": "46b0d97637d9db26727f8d74a804a381c991436a",
+          "bytes": 2499,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-canonical.yml",
+          "git_blob": "f86d54e24d6b0aceac432c58db464e994ece3192",
+          "bytes": 2326,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-composite.yml",
+          "git_blob": "1d6014dda8813a5405af52656c698428dbd82e41",
+          "bytes": 3144,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-failure-cones.yml",
+          "git_blob": "27f90756a37133b756dfe5b6d92b8ccd53e25290",
+          "bytes": 3317,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-guard-refinement.yml",
+          "git_blob": "2e2f91b02ebba149fae86aa88b8ad7da2e7c7806",
+          "bytes": 2534,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-guarded-paths.yml",
+          "git_blob": "f18bf039bfd16a6d6f2a11c8a7c46cec6db940c5",
+          "bytes": 3228,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-guarded-portfolio.yml",
+          "git_blob": "c0ded7397e33ca40b65e17917474af632480668b",
+          "bytes": 2558,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-incidence.yml",
+          "git_blob": "73c31006288d3fe5cfefe4437bcdd3b809ceb363",
+          "bytes": 2329,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-learned-gate.yml",
+          "git_blob": "7f631e721ff71262bdc749cc307e0ee8e4d99207",
+          "bytes": 3272,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-lemma-macros.yml",
+          "git_blob": "bb83c4522cc8afcf4c3faeca73a910e097986999",
+          "bytes": 2416,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-memo.yml",
+          "git_blob": "9d57a2aeb33ac13d34e96635ff9285de12292032",
+          "bytes": 2180,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-orbit-split.yml",
+          "git_blob": "960010404e1229a0f8ec75143c8da69c81081f6c",
+          "bytes": 2247,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-parameterized.yml",
+          "git_blob": "d82e2ee57a272af31a770941ac08a8dd45378cf5",
+          "bytes": 3273,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-portfolio.yml",
+          "git_blob": "ffcef3aea7bef6a337d7d665b3c950758e8b349c",
+          "bytes": 2568,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library-signed-horn.yml",
+          "git_blob": "22ef55bbece6fbf3ff54f4db4f0144678c3cb0ef",
+          "bytes": 3165,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-library.yml",
+          "git_blob": "6e76bbf5b999ffaaf7ae2894db2deb97944c1ead",
+          "bytes": 2817,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-proof-simulation.yml",
+          "git_blob": "28f353594f45497eb5b2facfd9e909469e7eb8e0",
+          "bytes": 2417,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-recursive-frontier.yml",
+          "git_blob": "2b22bb67a1dc344df299a11d4995198c0f1c4def",
+          "bytes": 2625,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-reduction-arena.yml",
+          "git_blob": "bdb4ead9bbc6f00bae4554e0bdc28b499015f9a4",
+          "bytes": 2658,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-semantic-implication.yml",
+          "git_blob": "c93b281f5eb83d18c33e7f539005a7be3984472b",
+          "bytes": 3741,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-sparse-degree.yml",
+          "git_blob": "76f338ff925db9ddb1e3ede5f0fdde3d907571fc",
+          "bytes": 1840,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-symbolic-parity.yml",
+          "git_blob": "49f90c53d38ad22a7ec20771668325751a73f287",
+          "bytes": 3133,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-unified-discovery-v18.yml",
+          "git_blob": "9ac3675a5b0a2c6af7d333b22223f3eeb43952d3",
+          "bytes": 3911,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-unified-portfolio.yml",
+          "git_blob": "0b00c42b7a33e7c70ebda5e98d620ed0b870c810",
+          "bytes": 2981,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v16-stress.yml",
+          "git_blob": "b0bf1c1a028cf1c404f04bfcfe687293231e1fcc",
+          "bytes": 2063,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-auto-embedding.yml",
+          "git_blob": "135aa63a51ba022e20a0937cc3d62b9865feb712",
+          "bytes": 1482,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-bounded-hall-library.yml",
+          "git_blob": "46c447ff77aa97d96260a0ea47cf7600c27a02d7",
+          "bytes": 2086,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-budgeted-frontier.yml",
+          "git_blob": "24b5b40512b524b5ab78c9d78e35143346917e6d",
+          "bytes": 3625,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-frozen-external.yml",
+          "git_blob": "98539fa9fc140375e0b8c693621a1ab68c6db9a0",
+          "bytes": 2835,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-general-fallback.yml",
+          "git_blob": "2ce80f2f74be7c0b4191d597d6bf429f603317d0",
+          "bytes": 6528,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-hall-memory.yml",
+          "git_blob": "c57a27d275f62028b334ca5f9a550d1a60adaf11",
+          "bytes": 1184,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-independent-frontier.yml",
+          "git_blob": "297a51dbf842b6d304998c149ef4d0dd969d9452",
+          "bytes": 3237,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-matching-frontier.yml",
+          "git_blob": "bac6802ba9258a9814a39b7dc8e0005fab5df93c",
+          "bytes": 2630,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-multifamily.yml",
+          "git_blob": "df83510beac912792a5db4568d4919db924be068",
+          "bytes": 5256,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-near-hall.yml",
+          "git_blob": "ac7e29cc662217aaeabc0c62c7aaaa2986d94e45",
+          "bytes": 6869,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-rectangular-hall.yml",
+          "git_blob": "dcd550acf30dc7d0492f064138a1549fb5e002c0",
+          "bytes": 1789,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-shared-hall-index.yml",
+          "git_blob": "ce105a9a5a1022a93f82a680638015b08ca17919",
+          "bytes": 2622,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-v18-signed-hall-subsystem.yml",
+          "git_blob": "5e951bd6efc0363d31b468ad84a830021a2b20d6",
+          "bytes": 1145,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/pnp-xor-subsystem.yml",
+          "git_blob": "7c718f02d1af061b91bc524f7346f8adbcdf82cb",
+          "bytes": 2866,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proctor-gf2-certificate.yml",
+          "git_blob": "b1171cda572fbfc758d3d233a8872a6867d62e31",
+          "bytes": 1579,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proctor-gf2-solver.yml",
+          "git_blob": "0f2140e667066c49ea8a7994bfa948faded9e548",
+          "bytes": 1541,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proctor-gf2.yml",
+          "git_blob": "c7b2a5d8fe08d5ef4122c909b48768190d4aaf00",
+          "bytes": 1480,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proctor-pnp.yml",
+          "git_blob": "023783f5d1c7245251274449cffe21e1cbe0da04",
+          "bytes": 1928,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proof-analysis-tests.yml",
+          "git_blob": "6008c8b51387744c651912a9d5ba398871cc9572",
+          "bytes": 916,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proof-review-tests.yml",
+          "git_blob": "95b56c8e59c6a1cc20941d35f5ef053874c85f89",
+          "bytes": 877,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/proof-route-lean.yml",
+          "git_blob": "1c862d38058f403cb511042d76782f5e271e8e6d",
+          "bytes": 10866,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/r3b-tests.yml",
+          "git_blob": "1ef12d1053bb34d972254add7e1ba2b9b05fa1bc",
+          "bytes": 638,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/recursive-gap-planning.yml",
+          "git_blob": "4b32e2ce448aa35066fdd3c5754080d22b48f99e",
+          "bytes": 6687,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/remetheon-brand-consistency.yml",
+          "git_blob": "fd6ec6bfc9dcd051f5a0bff28edcf4bc548cf71a",
+          "bytes": 1622,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/rh-external-claim-audit.yml",
+          "git_blob": "bbcb2b748e381b652bd2d832c2cb86b69c4a688c",
+          "bytes": 3363,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/rh-omega.yml",
+          "git_blob": "45390d8c422b204c096574904615fff1c8de5b3a",
+          "bytes": 3908,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/rh-proof-firewall.yml",
+          "git_blob": "82fc639067acfb6eaffc237c2ad4ec188445933c",
+          "bytes": 3513,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-arithmetic-spectral.yml",
+          "git_blob": "f101f30503f845bd05422b2cec53cd97c3ded7e3",
+          "bytes": 2306,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-fixed-jacobi.yml",
+          "git_blob": "71cb0ad8e46d69b139a24f306906d878102a8593",
+          "bytes": 2069,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-li-prefix-005.yml",
+          "git_blob": "74c29f78b9c76ecd2e7892d5e824336ed8871fb1",
+          "bytes": 2345,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-prime-fredholm.yml",
+          "git_blob": "7ff4021d8d6dec31cfe6e3f5ce36e59a42e41b38",
+          "bytes": 2042,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-spectral-obstruction.yml",
+          "git_blob": "cc45fa6be8921cf387363ff08fbd0910167e1224",
+          "bytes": 1988,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-theta-fredholm.yml",
+          "git_blob": "d649f8b9efc9e2347f799e5d800f15c8c8a67f68",
+          "bytes": 2061,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-uniform-hp-barrier.yml",
+          "git_blob": "8e27f144d0846aef57936afd42755a8a57ff9e68",
+          "bytes": 2126,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/riemann-weil-gram.yml",
+          "git_blob": "dc6faac31f3e09cbafd7b5b8b898a40237bdfadc",
+          "bytes": 2152,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/standalone-ai-zeta-tda-curriculum.yml",
+          "git_blob": "ad19b594a39be6376593b1a9e9d722cbddfaa59c",
+          "bytes": 2082,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-evidence.yml",
+          "git_blob": "940202e0cbbe256995f2652523041d5be6abebbd",
+          "bytes": 1469,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-bsd-nonisotrivial.yml",
+          "git_blob": "2c34b6d0c72299de409738e559d1dd4ce632fda0",
+          "bytes": 2537,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-faculty-review.yml",
+          "git_blob": "c5f8aafbd216791ee212185c1000b6983240cb31",
+          "bytes": 2558,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-formal-verification.yml",
+          "git_blob": "781e8245d4cc98aa2823ef6ad22a26b6ac97d6c2",
+          "bytes": 6090,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-thematic-assurance.yml",
+          "git_blob": "ef0982b5e8f95d87928f20f9140f0cca292e4346",
+          "bytes": 2204,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-typed-argument-assurance.yml",
+          "git_blob": "5da0adfa349eb6f5b2d4e009eae592bd90e4e3f9",
+          "bytes": 4817,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tect-x-zeta-tda-million.yml",
+          "git_blob": "9aef5023a0641432a56f28f7798caef73901a95a",
+          "bytes": 3341,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-agent.yml",
+          "git_blob": "be7d6ee6a9ae92530caf8ab80fcb66b3250321b0",
+          "bytes": 3949,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-all-problems.yml",
+          "git_blob": "e8aa4ce31f1043f9f110d2bd23b3467c44002ded",
+          "bytes": 1677,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-gap-benchmark.yml",
+          "git_blob": "7771792eece81592e099b23a59c645a0cc10ffb9",
+          "bytes": 1359,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-lean-bridge.yml",
+          "git_blob": "0f7c5c88c18df3ce433262f452086136ed2a86e6",
+          "bytes": 1909,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-level6.yml",
+          "git_blob": "83f24535f9c5c452a953dbd8a73adbafcc10eaea",
+          "bytes": 2159,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-proctor-advanced.yml",
+          "git_blob": "d9ce69835f1c67b1becadd5b3eb135fda6e1777e",
+          "bytes": 4990,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-proctor-scope-gap.yml",
+          "git_blob": "5c280528e73a2b241823efa061f80bb4a1c601b0",
+          "bytes": 2953,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-proctor.yml",
+          "git_blob": "aecf3c4e599f139ca2d303e4c382e0555568588a",
+          "bytes": 1825,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-proctor701.yml",
+          "git_blob": "4d85e8177c61da75f0054ff61a19683d144686c3",
+          "bytes": 4690,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-rh-hodge-papers.yml",
+          "git_blob": "4828f0a47be9cc01f1cea465daff0d02a4f29955",
+          "bytes": 999,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-rh-hodge.yml",
+          "git_blob": "e4c6380d849226df0007f0d8361413106b007293",
+          "bytes": 1106,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-theorem.yml",
+          "git_blob": "6797b341781269b80b1a1b58b4effcf67a62d3c0",
+          "bytes": 1091,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-u003.yml",
+          "git_blob": "ac7908d444224631064b52994245565b101e8968",
+          "bytes": 1399,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/tga-universal-bridges.yml",
+          "git_blob": "66a52c8537f0ab8b0a0b046365b708c5b1e41b2e",
+          "bytes": 1500,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/theorem-benchmark.yml",
+          "git_blob": "f3e1e7e7802ec59ca5c51fbbdf9baa3a797dd290",
+          "bytes": 2790,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/topo406-tests.yml",
+          "git_blob": "a52e4e8b3d7de53f14bd4bf2f1fd99eb7a1db851",
+          "bytes": 19513,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows/ym-z2-strip-008.yml",
+          "git_blob": "bb8d53b1a56a395a90f6bc5cf58e54e3950abef2",
+          "bytes": 2547,
+          "review_state": "UNVERIFIED"
+        }
+      ],
+      "paused_workflows": [],
+      "special_entries": []
+    },
+    {
+      "repository": "tltmgnt/Grok-HedgeOps-DTI",
+      "revision": "b46cf4730396004789f0b174e68691f9c870a8aa",
+      "tree": "645206f71ed5ba8fcb8a8160e364d9268e17738a",
+      "tracked_blobs": 305,
+      "licenses": [
+        {
+          "path": "LICENSE",
+          "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "review_state": "UNVERIFIED"
+        }
+      ],
+      "requirements": [
+        {
+          "path": "requirements-dev.in",
+          "git_blob": "13f393eaeeed029ea5468da4a702979b9bda943f",
+          "bytes": 66,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 3,
+          "distinct_names": 3,
+          "sha256_hash_lines": 0
+        },
+        {
+          "path": "requirements-dev.txt",
+          "git_blob": "b07629b82345f9ce64851f5801c24ebf8653e91c",
+          "bytes": 78184,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 59,
+          "distinct_names": 53,
+          "sha256_hash_lines": 869
+        },
+        {
+          "path": "requirements.in",
+          "git_blob": "c08f645f5120c049ea1bcfabeb764c8a6e0edc86",
+          "bytes": 57,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 3,
+          "distinct_names": 3,
+          "sha256_hash_lines": 0
+        },
+        {
+          "path": "requirements.txt",
+          "git_blob": "1344442228ec8ce7194b12d39ebd6c1f52a9f3b6",
+          "bytes": 35939,
+          "review_state": "UNVERIFIED",
+          "declaration_lines": 23,
+          "distinct_names": 20,
+          "sha256_hash_lines": 404
+        }
+      ],
+      "assets": [],
+      "active_workflows": [],
+      "paused_workflows": [
+        {
+          "path": ".github/workflows-paused/alpaca-connection-test.yml",
+          "git_blob": "4f6122eb29bbb632900425b902b09ba9cc12f3fd",
+          "bytes": 1890,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/alpaca-paper-orders.yml",
+          "git_blob": "d1230a011e96f656b660f84c4407bd3ed8f9d0db",
+          "bytes": 2109,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/alpaca-paper-preflight.yml",
+          "git_blob": "cebd381ff33c350cd5233410e7dedd87bca9e9ba",
+          "bytes": 1203,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/alpaca-paper-qualified-orders.yml",
+          "git_blob": "7a117e53a4bfc29871a6de1588993770febeed42",
+          "bytes": 1719,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/alpaca-spy-eligibility-test.yml",
+          "git_blob": "523ceb0b172f499ae37301480979ece51b049bd5",
+          "bytes": 2330,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/curriculum.yml",
+          "git_blob": "9e3edcba291505872cb2047601e2fa2b4bda7bd4",
+          "bytes": 801,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/daily-stock-discovery.yml",
+          "git_blob": "18a9424806e93d0017d885ec9f250da78648176a",
+          "bytes": 1944,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/hourly-offline-release.yml",
+          "git_blob": "d0f43141d89ab940e85fed2ef8800cb4179b6f1d",
+          "bytes": 3949,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/investment-horizons.yml",
+          "git_blob": "c19caac940d1d3eeb4ee768c3a75ac80da03a3f6",
+          "bytes": 3041,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/live-market-information.yml",
+          "git_blob": "c086bc31f701edd014aac428c71b373ee5110b5c",
+          "bytes": 1354,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/market-resilience.yml",
+          "git_blob": "77d01c0ebe515a9a8e7c7b155670e90e2e4b5282",
+          "bytes": 1202,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/mathosx-code-proposals.yml",
+          "git_blob": "8a1936a3a1bb0a02bd5c93ffa0e93604cfad022d",
+          "bytes": 2532,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/mathosx-discovery.yml",
+          "git_blob": "15209f20482c143972aa95c3bfcb1b1e8b3a2646",
+          "bytes": 1084,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/mathosx-prover-ci.yml",
+          "git_blob": "dfa552b284470b40430a527d3c1c15042bcf70f4",
+          "bytes": 1269,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/paper-opportunity-intelligence.yml",
+          "git_blob": "da524616fc5b6d593d7c4f7c9dc52f3310031677",
+          "bytes": 3252,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/paper-opportunity-offline-dry-run.yml",
+          "git_blob": "01be06cae45125edd754b7cace5b10d5c06bdaa9",
+          "bytes": 993,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/paper-trading.yml",
+          "git_blob": "c52925a075c8dabbfe45d3c02fba4974a1b4a249",
+          "bytes": 8933,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/pea-assurance.yml",
+          "git_blob": "2a580da668ae3f33c078f7a7a08b49e048179581",
+          "bytes": 937,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/position-loss-monitor.yml",
+          "git_blob": "48b3bd9a68d8a112210780363c0b85b04fd07215",
+          "bytes": 2369,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/postgres-paper-ledger-tests.yml",
+          "git_blob": "79c93905c3d2fd5075f7ca024d06a4f5e647f2b1",
+          "bytes": 1497,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/scheduled-assurance.yml",
+          "git_blob": "8c3441b6d9730c62ede3d7b01e4b5637775827ab",
+          "bytes": 3045,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/security.yml",
+          "git_blob": "656bae2fcbd0bdf1ec11c44e2be207faa8a05754",
+          "bytes": 1133,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/tect-evidence.yml",
+          "git_blob": "4a6a53a735158cf37af651b52c04578304c57424",
+          "bytes": 708,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/tests.yml",
+          "git_blob": "fa32dc5631712636eac862d24b943e8766b2a718",
+          "bytes": 2413,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/trade-qualification-dry-run.yml",
+          "git_blob": "7129716e863e1cb1615c9544e48e277c8c70032c",
+          "bytes": 945,
+          "review_state": "UNVERIFIED"
+        },
+        {
+          "path": ".github/workflows-paused/trade-qualification-tests.yml",
+          "git_blob": "d03461f2cb691b73983a1a4a11a0bcc861feda5c",
+          "bytes": 883,
+          "review_state": "UNVERIFIED"
+        }
+      ],
+      "special_entries": []
+    }
+  ],
+  "license_clearance": false,
+  "ownership_verified": false,
+  "distribution_authorized": false
+}
