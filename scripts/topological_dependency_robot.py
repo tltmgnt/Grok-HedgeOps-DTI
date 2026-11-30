@@ -17,16 +17,18 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCKS = ("requirements.txt", "requirements-dev.txt")
+REPAIR_FILES = ("requirements.in", *LOCKS)
 VERSIONS = ("3.10", "3.12", "3.13")
 UV_VERSION = "0.13.5"
 GRAPH = {
-    "resolve-runtime": (),
+    "prepare-manifest": (),
+    "resolve-runtime": ("prepare-manifest",),
     "resolve-dev": ("resolve-runtime",),
     "reproducibility": ("resolve-dev",),
-    "runtime-smoke": ("reproducibility",),
+    **{f"runtime-{v}": ("reproducibility",) for v in VERSIONS},
     **{f"test-{v}": ("reproducibility",) for v in VERSIONS},
-    "audit": ("test-3.12",),
-    "publish-patch": ("runtime-smoke", "audit", *(f"test-{v}" for v in VERSIONS)),
+    **{f"audit-{v}": (f"test-{v}",) for v in VERSIONS},
+    "publish-patch": tuple(f"{kind}-{v}" for kind in ("runtime", "test", "audit") for v in VERSIONS),
 }
 
 
@@ -51,6 +53,20 @@ def check_target(path, target):
     pins = re.findall(r"(?m)^openai==([^\s;\\]+)", path.read_text())
     if not pins or set(pins) != {target}:
         raise ValueError(f"{path.name}: expected only OpenAI {target}; got {pins}")
+
+
+def prepare_manifest(path, target):
+    """Raise the SDK floor without changing unrelated inputs or allowing downgrades."""
+    if not re.fullmatch(r"3\.\d+\.\d+", target):
+        raise ValueError("target must be an exact stable OpenAI 3.x version")
+    original = path.read_bytes().decode("utf-8")
+    pattern = r"(?m)^openai>=(3\.\d+\.\d+),<4(?=\r?$)"
+    matches = list(re.finditer(pattern, original))
+    if len(matches) != 1:
+        raise ValueError("unexpected OpenAI manifest constraint; manual review required")
+    if tuple(map(int, target.split("."))) < tuple(map(int, matches[0][1].split("."))):
+        raise ValueError("refusing to lower the OpenAI manifest floor")
+    path.write_bytes(re.sub(pattern, f"openai>={target},<4", original).encode("utf-8"))
 
 
 def digest(path):
@@ -103,7 +119,7 @@ def main(argv=None):
             run("checkout", [git, "-c", "core.hooksPath=/dev/null", "worktree",
                              "add", "--detach", str(checkout), report["base_sha"]], ROOT)
             try:
-                report["original_hashes"] = {name: digest(checkout / name) for name in LOCKS}
+                report["original_hashes"] = {name: digest(checkout / name) for name in REPAIR_FILES}
                 def resolve(source, destination, constraint=None):
                     command = [uv, "pip", "compile", "--universal", "--python-version", "3.10",
                                "--python", interpreters["3.10"], "--generate-hashes",
@@ -141,27 +157,29 @@ def main(argv=None):
                     run(f"{label}-pytest", [py, "-m", "pytest", "tests/", "-q"])
                     run(f"{label}-offline", [py, "release_check.py", "--verbose"])
                     test_envs[version] = py
-                def runtime():
-                    py = install("runtime", "3.12", LOCKS[0])
-                    run("runtime-imports", [py, "-c", "import agent, paper_research_agent"])
-                def audit():
-                    run("pip-audit", [test_envs["3.12"], "-m", "pip_audit"])
+                def runtime(version):
+                    label = f"runtime-{version}"
+                    py = install(label, version, LOCKS[0])
+                    run(f"{label}-imports", [py, "-c", "import agent, paper_research_agent"])
+                def audit(version):
+                    run(f"audit-{version}", [test_envs[version], "-m", "pip_audit"])
                 def publish():
                     changed = capture([git, "diff", "--name-only"]).splitlines()
-                    if not changed or not set(changed).issubset(LOCKS):
-                        raise ValueError(f"expected lock-only changes, got {changed}")
-                    patch = subprocess.check_output([git, "diff", "--binary", "--", *LOCKS],
+                    if not changed or not set(changed).issubset(REPAIR_FILES):
+                        raise ValueError(f"expected dependency-only changes, got {changed}")
+                    patch = subprocess.check_output([git, "diff", "--binary", "--", *REPAIR_FILES],
                                                     cwd=checkout, env=env, timeout=60)
-                    report["candidate_hashes"] = {name: digest(checkout / name) for name in LOCKS}
+                    report["candidate_hashes"] = {name: digest(checkout / name) for name in REPAIR_FILES}
                     report["patch_sha256"] = hashlib.sha256(patch).hexdigest()
                     (output / "repair.patch").write_bytes(patch)
                 actions = {
+                    "prepare-manifest": lambda: prepare_manifest(checkout / "requirements.in", args.target),
                     "resolve-runtime": lambda: resolve("requirements.in", LOCKS[0]),
                     "resolve-dev": lambda: resolve("requirements-dev.in", LOCKS[1], LOCKS[0]),
                     "reproducibility": reproducibility,
-                    "runtime-smoke": runtime,
+                    **{f"runtime-{v}": lambda v=v: runtime(v) for v in VERSIONS},
                     **{f"test-{v}": lambda v=v: test(v) for v in VERSIONS},
-                    "audit": audit,
+                    **{f"audit-{v}": lambda v=v: audit(v) for v in VERSIONS},
                     "publish-patch": publish,
                 }
                 report["results"] = execute_graph(GRAPH, actions)
@@ -172,6 +190,8 @@ def main(argv=None):
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         report["status"] = "failed"
         report["error"] = str(exc)
+        report.pop("patch_sha256", None)
+        report.pop("candidate_hashes", None)
         (output / "repair.patch").unlink(missing_ok=True)
     finally:
         report["finished_at"] = datetime.now(timezone.utc).isoformat()
