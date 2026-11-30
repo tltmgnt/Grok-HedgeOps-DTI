@@ -33,7 +33,7 @@ def main(argv=None):
                        '--custom-compile-command', 'python scripts/lock_dependencies.py',
                        source, '-o', str(destination)]
             if source == 'requirements-dev.in':
-                command.extend(['--constraint', 'requirements.txt'])
+                command.extend(['--constraint', 'requirements.txt', '--no-strip-extras'])
             if args.upgrade:
                 command.append('--upgrade')
             subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
