@@ -7,9 +7,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 MATHOS_REVISION = "65f3925ea9c98acc8b54774c72d4300766ffdbf3"
 MAX_BYTES = 512 * 1024
+REQUEST_TIMEOUT = 3.0
 PAGE = Path(__file__).with_name("tga_workbench.html")
 
 
@@ -17,7 +19,7 @@ def unique(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError("Duplicate key: " + key)
+            raise ValueError("Duplicate JSON key")
         result[key] = value
     return result
 
@@ -115,6 +117,39 @@ def handler(engine, port):
     allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(REQUEST_TIMEOUT)
+            super().setup()
+
+        def read_payload(self):
+            if self.headers.get_all("Transfer-Encoding") or self.headers.get_all("Expect"):
+                raise ValueError("Unsupported request framing")
+            lengths = self.headers.get_all("Content-Length", [])
+            if len(lengths) != 1 or self.headers.get_all("Content-Type") != ["application/json"]:
+                raise ValueError("Expected bounded JSON request")
+            length = lengths[0]
+            if not length.isascii() or not length.isdecimal() or len(length) > 6:
+                raise ValueError("Invalid content length")
+            size = int(length)
+            if not 0 < size <= MAX_BYTES:
+                raise ValueError("Expected bounded JSON request")
+            deadline = time.monotonic() + REQUEST_TIMEOUT
+            data = bytearray()
+            while len(data) < size:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Request body deadline exceeded")
+                self.connection.settimeout(remaining)
+                chunk = self.rfile.read1(min(65536, size - len(data)))
+                if not chunk:
+                    raise ValueError("Incomplete request body")
+                data.extend(chunk)
+            self.connection.settimeout(REQUEST_TIMEOUT)
+            payload = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
+            # Reject nonfinite numbers and unpaired Unicode surrogates before analysis.
+            json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+            return payload
+
         def reply(self, status, data, mime="application/json; charset=utf-8"):
             raw = data if isinstance(data, bytes) else json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
             self.send_response(status)
@@ -125,10 +160,14 @@ def handler(engine, port):
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
             self.end_headers()
-            self.wfile.write(raw)
+            try:
+                self.wfile.write(raw)
+            except OSError:
+                self.close_connection = True
 
         def permitted(self):
-            return self.headers.get("Host") in allowed_hosts
+            hosts = self.headers.get_all("Host", [])
+            return len(hosts) == 1 and hosts[0] in allowed_hosts
 
         def do_GET(self):
             if not self.permitted():
@@ -140,15 +179,12 @@ def handler(engine, port):
             return self.reply(404, {"error": "Not found"})
 
         def do_POST(self):
-            if not self.permitted() or self.headers.get("Origin") not in {"http://" + host for host in allowed_hosts}:
+            if not self.permitted() or self.headers.get_all("Origin") != ["http://" + self.headers.get("Host")]:
                 return self.reply(403, {"error": "Same-origin local request required"})
             if self.path not in {"/api/analyze", "/api/verify"}:
                 return self.reply(404, {"error": "Not found"})
             try:
-                size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= MAX_BYTES or self.headers.get("Content-Type") != "application/json":
-                    raise ValueError("Expected bounded JSON request")
-                payload = json.loads(self.rfile.read(size), object_pairs_hook=unique)
+                payload = self.read_payload()
                 if self.path == "/api/analyze":
                     result = analyze(payload, engine)
                 else:
@@ -156,8 +192,11 @@ def handler(engine, port):
                         raise ValueError("Expected model and report")
                     result = verify(payload["model"], payload["report"], engine)
                 return self.reply(200, result)
+            except TimeoutError:
+                self.connection.settimeout(REQUEST_TIMEOUT)
+                return self.reply(408, {"error": "Request body deadline exceeded"})
             except (ValueError, TypeError, KeyError, RecursionError) as exc:
-                return self.reply(400, {"error": str(exc)})
+                return self.reply(400, {"error": str(exc).encode("utf-8", "replace").decode("utf-8")})
             except Exception:
                 return self.reply(500, {"error": "Local engine failed; no result accepted"})
 
