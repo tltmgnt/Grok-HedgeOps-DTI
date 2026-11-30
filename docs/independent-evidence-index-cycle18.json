@@ -1,0 +1,93 @@
+{
+  "documents": [
+    {
+      "cycle": 1,
+      "git_blob": "7cda254f163240c951ab0d5e0ae7b657693f768c",
+      "path": "docs/COMMERCIAL_PILOT_EVIDENCE.md"
+    },
+    {
+      "cycle": 2,
+      "git_blob": "61f3ed8d595a3f928d9411f24f7a83f9d3604078",
+      "path": "docs/COMMERCIAL_REVIEW_CYCLE2.md"
+    },
+    {
+      "cycle": 3,
+      "git_blob": "5b03ac99cb1a65f73529ff1f13a74a1e2bc0e2b5",
+      "path": "docs/COMMERCIAL_PRODUCT_CYCLE3.md"
+    },
+    {
+      "cycle": 4,
+      "git_blob": "b5c5b02b490f8b3277cce12944b6baffe6a808c8",
+      "path": "docs/ENTERPRISE_COMMERCIAL_CYCLE4.md"
+    },
+    {
+      "cycle": 5,
+      "git_blob": "a54aa5fbbb66940649e697e18072f1ea02d19537",
+      "path": "docs/COMMERCIAL_ACTIVATION_CYCLE5.md"
+    },
+    {
+      "cycle": 6,
+      "git_blob": "f01b68869bd802fe4f786e9580efc7c8abd72e27",
+      "path": "docs/ENTERPRISE_ASSET_CYCLE6.md"
+    },
+    {
+      "cycle": 7,
+      "git_blob": "da3a56cc3eb2de5280104ff1e51a88e2f1af62d2",
+      "path": "docs/ENTERPRISE_RELEASE_CYCLE7.md"
+    },
+    {
+      "cycle": 8,
+      "git_blob": "b6434ccab204ae600bc1778bbbc7eae71556d9ab",
+      "path": "docs/OPERATIONAL_OPTIMIZATION_CYCLE8.md"
+    },
+    {
+      "cycle": 9,
+      "git_blob": "30b64c4c99651a82aca00d16c72d319e41de81a9",
+      "path": "docs/STRATEGIC_CONSOLIDATION_CYCLE9.md"
+    },
+    {
+      "cycle": 10,
+      "git_blob": "a5cbcac452d5bd3fd8442e914de3bec946d432cd",
+      "path": "docs/ENTERPRISE_ACCEPTANCE_CYCLE10.md"
+    },
+    {
+      "cycle": 11,
+      "git_blob": "2a30a40c40908aedc8a560542e10c15ee264c5a9",
+      "path": "docs/NATIVE_ACCEPTANCE_CYCLE11.md"
+    },
+    {
+      "cycle": 12,
+      "git_blob": "7de361f46982020998e9597ffb715826ad5a9c82",
+      "path": "docs/MATHEMATICAL_INTEGRITY_CYCLE12.md"
+    },
+    {
+      "cycle": 13,
+      "git_blob": "ae3953c2bafd4bdb711e639a603690e31fb604bf",
+      "path": "docs/UNIFIED_VERIFICATION_CYCLE13.md"
+    },
+    {
+      "cycle": 14,
+      "git_blob": "04db676508561affc6f29ff8d154cb26fd435a60",
+      "path": "docs/WORKBENCH_SECURITY_CYCLE14.md"
+    },
+    {
+      "cycle": 15,
+      "git_blob": "57b404ea4f4e394ebcbb6fd498979d325959cd76",
+      "path": "docs/ENTERPRISE_TRUST_CYCLE15.md"
+    },
+    {
+      "cycle": 16,
+      "git_blob": "9b8748ff81c263de85bfd9656960c8c764bbba88",
+      "path": "docs/ENTERPRISE_VALUE_CYCLE16.md"
+    },
+    {
+      "cycle": 17,
+      "git_blob": "e619dc9940d81a4a5cc68647bef4f8144ae0152c",
+      "path": "docs/PILOT_HANDOFF_CYCLE17.md"
+    }
+  ],
+  "hedgeops_revision": "e95ac74b11ec1f5bf5768c007528cb26930e47c1",
+  "mathos_revision": "6fd704460f6db1f028ce65cf4e56aea6961910b3",
+  "schema": "review-evidence-index/1",
+  "scope": "Document paths and Git blob IDs checked against the non-truncated HedgeOps tree; not a fresh review of every historical claim."
+}
