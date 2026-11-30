@@ -78,3 +78,48 @@ This is a structural comparison, not a metadata or vulnerability audit.
 
 The repaired candidate must be generated with the approved compiler and tested;
 these findings do not justify manually transplanting package hashes.
+
+
+## TDR-04: regression classification and repair routing
+
+Each failed command carries a step name, exception type, exit code when
+available, and a local log reference. The classifier reads at most the
+last 128 KiB of a failed command's log, removes terminal color escapes
+and applies deterministic rules. It records a category, matching rule,
+and fixed repair recommendation in evidence.json (classification version
+1). Raw log text and exception messages are not copied into the report.
+Raw local logs may still contain sensitive material and must be reviewed
+before sharing.
+
+| Category | Review procedure |
+|---|---|
+| artifact-integrity | Quarantine; verify provenance and regenerate approved hashes. |
+| security-policy | Inspect the vulnerability indicator or policy violation; do not suppress the gate. |
+| security-review | Determine whether audit/policy failure was operational or substantive. |
+| python-compatibility | Review Python metadata, markers and compatible wheels. |
+| dependency-resolution | Reconcile constraints with universal resolution. |
+| lock-reproducibility | Regenerate and review both locks. |
+| evidence-integrity | Recompute independent evidence; inspect mismatch. |
+| api-contract | Reproduce provider contract failure using offline mocks. |
+| software-regression | Isolate test/import failure; separately review code fix. |
+| environment | Repair runner/toolchain/connectivity and rerun the same gate. |
+| manifest-policy | Review SDK floor and input syntax without downgrading. |
+| unknown | Require additional evidence and human review. |
+
+These are diagnostic hints, not proofs of root cause. A log can contain
+multiple signals; the first matching rule wins, with artifact and
+security indicators taking priority. Earlier log content may be outside
+the bounded tail. All categories retain blocked-pending-review;
+no classifier output authorizes publication, automatic retries, security
+exceptions, arbitrary commands, or changes to trading operations.
+
+The historical PR #99 error contained both Requires-Python >=3.11 and
+No matching distribution found for filelock==4.2.9. The corresponding
+regression fixture expects python-compatibility. A generic missing wheel
+without a Python-version indicator is only dependency-resolution.
+
+Each of the three Python test gates now also runs the synthetic research
+SDK contract suite explicitly using unittest discovery, after the root
+pytest suite and offline release check. The contract suite mocks SDK and
+transport objects; it does not establish actual SDK API compatibility.
+The full candidate repair and real installation matrix remain unexecuted.
