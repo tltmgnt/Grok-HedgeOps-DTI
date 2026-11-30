@@ -61,3 +61,27 @@ def test_yaml_extension_cannot_bypass_action_policy(project):
     (project/'.github/workflows/other.yaml').write_text('steps:\n - uses: actions/checkout@v7\n')
     with pytest.raises(SystemExit, match='not an immutable'):
         policy.main([])
+
+
+def test_paused_workflows_are_reviewed_without_activation(project):
+    (project / '.github/workflows').rename(project / '.github/workflows-paused')
+    policy.main([])
+    assert not (project / '.github/workflows').exists()
+    (project / '.github/workflows-paused/test.yml').write_text(
+        'steps:\n - uses: actions/checkout@v7\n')
+    with pytest.raises(SystemExit, match='not an immutable'):
+        policy.main([])
+
+
+def test_active_and_paused_pins_must_agree(project):
+    paused = project / '.github/workflows-paused'
+    paused.mkdir()
+    (paused / 'other.yml').write_text('steps:\n - uses: actions/checkout@' + 'c'*40 + '\n')
+    with pytest.raises(SystemExit, match='inconsistent'):
+        policy.main([])
+
+
+def test_no_workflow_files_cannot_pass(project):
+    (project / '.github/workflows/test.yml').unlink()
+    with pytest.raises(SystemExit, match='no active or paused workflow'):
+        policy.main([])
