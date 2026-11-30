@@ -123,3 +123,36 @@ SDK contract suite explicitly using unittest discovery, after the root
 pytest suite and offline release check. The contract suite mocks SDK and
 transport objects; it does not establish actual SDK API compatibility.
 The full candidate repair and real installation matrix remain unexecuted.
+
+
+## TDR-05: incremental impact analysis
+
+After universal lock regeneration and reproducibility checks, the robot
+compares baseline and candidate runtime/development locks. It recognizes
+added or removed distributions, changed exact versions, extras and
+conditional markers, and hash-only changes. Artifact hash order and
+provenance comments are not treated as changes. Unsupported or unhashed
+lock syntax stops this gate for manual review; the parser is intended
+for the repository's uv-generated lock format, not arbitrary pip inputs.
+
+The robot scans tracked Python source files without importing or executing
+them, using AST import statements (including imports inside functions).
+It builds conservative local-module aliases and walks the reverse import
+graph from direct consumers of changed packages to downstream consumers,
+terminating even when imports form cycles. It reports potentially affected
+test files, changed packages without a static match, and unparsed, omitted
+or dynamic/wildcard-import files in evidence.json under impact_analysis.
+
+This is a heuristic static source-impact report, not a complete package
+dependency resolver or proof of behavior. Distribution-to-import mappings
+are partly heuristic; same-named modules can produce false positives and
+native extensions, plugins, transitive distribution metadata, dynamic
+imports and external APIs can be missed. No detected impact does not imply
+no regression. The full nine runtime, test and audit gates still run on
+every candidate; the report cannot waive them or modify trading code.
+The impact analysis itself is now a prerequisite for the matrix.
+
+The added regression fixtures exercise Python marker loss, hash-only
+changes, package additions/removals, aliases, cyclic and relative imports,
+unparseable source, and the no-change case. The actual repair candidate
+and full matrix have not been executed in the connector environment.
