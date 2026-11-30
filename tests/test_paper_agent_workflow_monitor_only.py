@@ -8,8 +8,9 @@ import unittest
 import yaml
 
 
-WORKFLOW = (Path(__file__).resolve().parents[1] /
-            ".github/workflows/paper-opportunity-intelligence.yml")
+from scripts.workflow_layout import workflow_file
+
+WORKFLOW = workflow_file(Path(__file__).resolve().parents[1], "paper-opportunity-intelligence.yml")
 
 
 class PaperAgentReadOnlyWorkflowTests(unittest.TestCase):
