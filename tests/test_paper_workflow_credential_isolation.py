@@ -3,7 +3,9 @@ from pathlib import Path
 import unittest
 
 
-WORKFLOW = Path(__file__).resolve().parents[1] / '.github/workflows/paper-trading.yml'
+from scripts.workflow_layout import workflow_file
+
+WORKFLOW = workflow_file(Path(__file__).resolve().parents[1], 'paper-trading.yml')
 
 
 class PaperCredentialIsolationTests(unittest.TestCase):
