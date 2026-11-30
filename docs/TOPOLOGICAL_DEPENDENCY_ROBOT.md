@@ -21,13 +21,17 @@ python -m pip install 'uv==0.13.5'
 python scripts/topological_dependency_robot.py --target 3.57.0 --output /tmp/tdr-01-review
 ```
 
-The robot creates a detached worktree at HEAD, resolves runtime then
+The robot creates a detached worktree at HEAD, raises the OpenAI lower bound
+in requirements.in (refusing downgrades and unexpected constraint syntax), then resolves runtime and
 development dependencies under the runtime lock, checks exact target pins,
 regenerates the locks for reproducibility, installs hash-verified wheels in
-fresh virtual environments, runs runtime imports, dependency policy, pytest,
-offline release checks and pip-audit, and publishes a lock-only repair.patch
+fresh production and development virtual environments for each of Python 3.10,
+3.12 and 3.13, runs runtime imports, dependency policy, pytest, offline release
+checks and pip-audit for each version, and publishes a dependency-only repair.patch
+(requirements.in and the two generated locks)
 only if every required gate passes. Each step has a log and evidence.json
-records the base commit, lock digests, DAG outcomes and candidate patch digest.
+records the base commit, manifest and lock digests, DAG outcomes and candidate
+patch digest. If final cleanup fails, patch evidence is revoked and the patch removed.
 Failure blocks dependent steps and never produces an accepted patch.
 The worktree is removed; no push, merge, trading operation or live API test
 is performed. Run only in an isolated environment; environment-variable
@@ -60,3 +64,17 @@ The patch has not been generated in the connector environment; package
 resolution, all runtime checks and full CI must still run. Other platform
 compatibility is not certified. Cycle 9 PR #102 and trading code remain
 untouched.
+
+## TDR-02: static incident evidence
+
+Compared the reviewed baseline lock blobs with PR #99 head `02d5ec632d0a63849dbc7e6bff10d97510dd57f3`.
+Package names below had conditional pins in the baseline but none in the proposal.
+This is a structural comparison, not a metadata or vulnerability audit.
+
+- `requirements.txt`: `exceptiongroup`, `httpcore2`, `httpx2`, `httpx2-jsfetch`, `jiter`, `truststore`.
+  Baseline blob `1344442228ec8ce7194b12d39ebd6c1f52a9f3b6`; proposed blob `f39aaf162124c02ee90c18ddde9b67a4ebfe10dc`.
+- `requirements-dev.txt`: `colorama`, `exceptiongroup`, `filelock`, `httpcore2`, `httpx2`, `httpx2-jsfetch`, `jiter`, `platformdirs`, `stevedore`, `truststore`.
+  Baseline blob `b07629b82345f9ce64851f5801c24ebf8653e91c`; proposed blob `7449607ab5a1376af9f6e2913cd2a1350b8448d5`.
+
+The repaired candidate must be generated with the approved compiler and tested;
+these findings do not justify manually transplanting package hashes.
