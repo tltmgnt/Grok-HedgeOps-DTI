@@ -1,4 +1,5 @@
 """Tests of the unified runner boundary, separate from the pinned profiles."""
+import hashlib
 import io
 from pathlib import Path
 import sys
@@ -24,11 +25,49 @@ class UnifiedTests(unittest.TestCase):
             (source / 'a.py').write_bytes(b'original')
             (source / 'extra.py').write_bytes(b'unapproved')
             expected = {'a.py': u.blob_id(b'original')}
-            self.assertEqual(set(u.stage(source, root / 'out', expected)), {'a.py'})
+            strong = {expected['a.py']: hashlib.sha256(b'original').hexdigest()}
+            self.assertEqual(set(u.stage(source, root / 'out', expected, strong_pins=strong)), {'a.py'})
             self.assertEqual(list((root / 'out').iterdir()), [root / 'out/a.py'])
             (source / 'a.py').write_bytes(b'altered')
             with self.assertRaisesRegex(ValueError, 'fingerprint mismatch'):
-                u.stage(source, root / 'other', expected)
+                u.stage(source, root / 'other', expected, strong_pins=strong)
+
+    def test_reviewed_strong_pin_inventory_is_exact(self):
+        expected = set(u.MATHOS.values()) | set(u.CANDIDATE.values()) | set(u.HEDGEOPS.values())
+        self.assertEqual(len(expected), 38)
+        self.assertEqual(set(u.SHA256_PINS), expected)
+        for value in u.SHA256_PINS.values():
+            self.assertEqual(len(value), 64)
+            self.assertTrue(all(c in '0123456789abcdef' for c in value))
+
+    def test_missing_strong_pin_and_simulated_git_identity_collision_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'source'
+            source.mkdir()
+            (source / 'a.py').write_bytes(b'original')
+            git_id = u.blob_id(b'original')
+            expected = {'a.py': git_id}
+            strong = {git_id: hashlib.sha256(b'original').hexdigest()}
+            with self.assertRaisesRegex(ValueError, 'fingerprint mismatch'):
+                u.stage(source, root / 'out', expected, strong_pins={})
+            (source / 'a.py').write_bytes(b'altered')
+            with patch.object(u, 'blob_id', return_value=git_id):
+                with self.assertRaisesRegex(ValueError, 'fingerprint mismatch'):
+                    u.stage(source, root / 'collision', expected, strong_pins=strong)
+            self.assertFalse((root / 'collision/a.py').exists())
+
+    def test_stage_rejects_inside_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'source'
+            source.mkdir()
+            (source / 'real.py').write_bytes(b'x')
+            (source / 'alias.py').symlink_to(source / 'real.py')
+            git_id = u.blob_id(b'x')
+            with self.assertRaisesRegex(ValueError, 'Invalid source path'):
+                u.stage(source, root / 'out', {'alias.py': git_id},
+                        strong_pins={git_id: hashlib.sha256(b'x').hexdigest()})
 
     def test_stage_rejects_outside_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:

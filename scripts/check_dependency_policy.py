@@ -6,6 +6,11 @@ import re
 
 from packaging.requirements import Requirement
 
+if __name__ == '__main__':
+    from workflow_layout import workflow_paths
+else:
+    from scripts.workflow_layout import workflow_paths
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -24,9 +29,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args(argv)
     errors, action_refs = [], {}
-    for path in sorted((ROOT / '.github/workflows').iterdir()):
-        if path.suffix not in ('.yml', '.yaml'):
-            continue
+    try:
+        paths = workflow_paths(ROOT)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
+    for path in paths:
         for ref in re.findall(r'\buses:\s*([^\s#]+)', path.read_text()):
             if ref.startswith('./'):
                 continue

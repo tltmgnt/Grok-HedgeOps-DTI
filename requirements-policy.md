@@ -87,3 +87,25 @@ all vulnerabilities can be detected.
 This locks Python package artifacts and workflow action commits, not the entire
 operating system, Python distribution, hosted-runner image or external APIs.
 Trading rules, paper-only destinations and order permissions are unchanged.
+
+
+### TRU-23 review candidate
+
+The development lock retains the CacheControl `filecache` extra on the
+existing 0.14.4 pin, with every existing version, marker and artifact hash
+unchanged. This is a targeted candidate for the Python 3.10 pip hash-mode
+failure reproduced by TopoRepair-Universal TRU-21/TRU-22. The development
+compiler now requests `--no-strip-extras`; the production lock remains
+usable as a constraint without extras. This targeted edit is not a
+completed compiler regeneration. Before merge, validate the pinned
+uv 0.13.5 compiler output with `--check`, review any differences and
+rerun wheel-only hash-checked installs across all three runtimes.
+Do not disable hash checks or silently replace package versions.
+
+The native policy checker and workflow regression assertions read
+active and intentionally paused workflow definitions without activating
+them. Missing, duplicate or symlinked definitions are rejected. Action
+pin checks continue across both trees. Paused workflow schedules and
+broker controls are unchanged. Independently reported Bandit findings
+in the existing pinned-source workbench tools still require security
+review; no scanner exemptions are introduced.
