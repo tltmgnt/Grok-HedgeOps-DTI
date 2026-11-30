@@ -82,6 +82,36 @@ From this lab folder, run `python sensitivity_agent.py terrain` or `python sensi
 4. The agent executes the chosen experiment locally and checks its result by flooding again. Read the baseline and single-cell ranking under `study`, then the actual masked cells and resulting thresholds under `follow_up`. A null threshold means disconnected. Coordinates use zero-based row and column.
 5. The packet ends with a question for a human reviewer. Record a source for the requested measurements or challenge the adjacency assumption before drawing conclusions about the world.
 
+### Optional OpenAI SDK transport (TDR-03)
+
+Install the reviewed root dependency lock in a separate environment. From this
+lab directory:
+
+```sh
+python sensitivity_agent.py terrain --backend sdk --model YOUR_RESPONSES_MODEL_ID
+```
+
+This is an explicit alternative to the existing HTTPS transport, not a new
+default. Set OPENAI_API_KEY securely in the environment; no xAI credential
+fallback or custom endpoint is used. The adapter independently recomputes
+the bundled fixture, checks the caller's evidence against it and sends
+only the locally constructed synthetic packet. It makes at most one
+SDK request (no retries), with no tools, a 512-output-token cap, background
+disabled and store=false. Those flags do not guarantee zero data retention.
+The model must support strict Responses JSON schema and be available to
+the caller's project; no default model or entitlement is assumed.
+
+A completed assistant message with exactly one permitted experiment is
+required. Refusal, incomplete response, unexpected tool output or invalid
+schema stops the investigation. All calculations remain local and are
+independently checked. No broker connection, order, or policy authority
+is exposed. Live MCP, WebRTC, background windows and managed-agent changes
+are deliberately excluded from this integration.
+
+The standalone tests mock SDK and transport boundaries; the actual SDK
+3.57.0 installation and provider contract remain subject to TDR-02
+validation. The offline default does not import the SDK.
+
 ## Optional final-week capstone
 
 [Reason across an octillion omission masks](OMISSION_CAPSTONE.md) using a 64-case counterexample search, a proof for nested path sets, and a missing-as-zero control. Run `python omission_capstone.py` from this folder.

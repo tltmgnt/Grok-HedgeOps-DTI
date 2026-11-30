@@ -24,9 +24,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args(argv)
     errors, action_refs = [], {}
-    for path in sorted((ROOT / '.github/workflows').iterdir()):
-        if path.suffix not in ('.yml', '.yaml'):
-            continue
+    # Paused workflows must retain the same pin policy without being activated.
+    paths = sorted(path for directory in (ROOT / '.github/workflows',
+                                           ROOT / '.github/workflows-paused')
+                   if directory.is_dir() for path in directory.iterdir()
+                   if path.suffix in ('.yml', '.yaml'))
+    if not paths:
+        errors.append('no active or paused workflow files available for action pin review')
+    for path in paths:
         for ref in re.findall(r'\buses:\s*([^\s#]+)', path.read_text()):
             if ref.startswith('./'):
                 continue
