@@ -1,0 +1,59 @@
+{
+  "actual_compute_cost_cents": null,
+  "actual_labor_minutes": null,
+  "actual_margin_cents": null,
+  "actual_revenue_cents": null,
+  "archive_bytes": 28342,
+  "archive_sha256": "03e97b86e68c2303c80ab671d485872eedc534961b1f99552b6dce16345883b6",
+  "baseline_report_sha256": "d941fb5cd8daaab7775439409e158d6119ddfcc05ea1be7c23d8b7e6841eb639",
+  "baseline_scoped_tests_passed": 101,
+  "commercial_gates_closed": 0,
+  "customer_acceptance": false,
+  "customer_data_used": false,
+  "elapsed_wall_ns": 19496105039,
+  "framework_tests_passed": 7,
+  "identical_to_prior_release": true,
+  "independent_review": false,
+  "kind": "SYNTHETIC_ONLY",
+  "launch_disposition": "HOLD",
+  "new_scheduling": false,
+  "paid_api_calls_initiated": 0,
+  "python": "3.13.5",
+  "schema": "pilot-delivery-rehearsal/1",
+  "scope": "One local automated synthetic rehearsal; no human labor timing, actual compute billing, customer delivery or full installation verified.",
+  "source_revisions": {
+    "HedgeOps": "81c2f1a85c7db1a822cdd9e4471eaf862ac605a6",
+    "MathOS": "6fd704460f6db1f028ce65cf4e56aea6961910b3"
+  },
+  "steps": [
+    {
+      "child_cpu_seconds": 15.474278,
+      "exit_code": 0,
+      "step": "baseline_verification",
+      "wall_ns": 14805151189
+    },
+    {
+      "child_cpu_seconds": 4.024453,
+      "exit_code": 0,
+      "step": "framework_tests",
+      "wall_ns": 2744231008
+    },
+    {
+      "child_cpu_seconds": 1.297729,
+      "exit_code": 0,
+      "step": "build",
+      "wall_ns": 856112836
+    },
+    {
+      "child_cpu_seconds": 1.54887,
+      "exit_code": 0,
+      "step": "verify",
+      "wall_ns": 1087975883
+    },
+    {
+      "exit_code": 0,
+      "step": "manifest_and_hold_check",
+      "wall_ns": 772162
+    }
+  ]
+}

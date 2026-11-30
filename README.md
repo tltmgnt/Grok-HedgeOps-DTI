@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Pilot handoff:** [Cycle 17 measured rehearsal and commercial evidence register](docs/PILOT_HANDOFF_CYCLE17.md) — verified baseline delivery rehearsal and independent reviewer instructions.
+
 **Enterprise value realization:** [Cycle 16 consolidated verification and evidence roadmap](docs/ENTERPRISE_VALUE_CYCLE16.md) — unified HTTP/source-trust coverage and actual commercial blockers.
 
 **Enterprise trust:** [Cycle 15 native source integrity and handoff](docs/ENTERPRISE_TRUST_CYCLE15.md) — pinned source-byte loading and import isolation.
