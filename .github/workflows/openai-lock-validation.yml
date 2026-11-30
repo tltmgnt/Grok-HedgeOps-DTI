@@ -1,0 +1,26 @@
+name: OpenAI lock validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python310-lock:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'dependabot/pip/python-dependencies-18b2c02fb6'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.10'
+      - name: Validate the Python 3.10 lock and mocked integration
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-dev.txt
+          python -m pip check
+          python -m pytest -q tests/test_xai_integration.py

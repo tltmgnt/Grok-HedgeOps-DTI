@@ -8,6 +8,44 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Independent acceptance:** [Cycle 18 evidence index and reviewer preparation](docs/INDEPENDENT_ACCEPTANCE_CYCLE18.md) — pinned historical evidence and blank validation worksheets.
+
+**Pilot handoff:** [Cycle 17 measured rehearsal and commercial evidence register](docs/PILOT_HANDOFF_CYCLE17.md) — verified baseline delivery rehearsal and independent reviewer instructions.
+
+**Enterprise value realization:** [Cycle 16 consolidated verification and evidence roadmap](docs/ENTERPRISE_VALUE_CYCLE16.md) — unified HTTP/source-trust coverage and actual commercial blockers.
+
+**Enterprise trust:** [Cycle 15 native source integrity and handoff](docs/ENTERPRISE_TRUST_CYCLE15.md) — pinned source-byte loading and import isolation.
+
+**Workbench security:** [Cycle 14 live HTTP integration](docs/WORKBENCH_SECURITY_CYCLE14.md) — strict request framing, body deadline and native replay tests.
+
+**Unified verification:** [Cycle 13 baseline and candidate acceptance](docs/UNIFIED_VERIFICATION_CYCLE13.md) — pinned-source manual regression profiles and release replay.
+
+**Mathematical integrity:** [Cycle 12 tested upstream correction](docs/MATHEMATICAL_INTEGRITY_CYCLE12.md) — native strict certificate validation candidate, not applied upstream.
+
+**Native technical acceptance:** [Cycle 11 native engine verification](docs/NATIVE_ACCEPTANCE_CYCLE11.md) — original MathOS tests, strict workbench report comparison and remaining gaps.
+
+**Enterprise acceptance:** [Cycle 10 consolidated readiness dossier](docs/ENTERPRISE_ACCEPTANCE_CYCLE10.md) — manual release verification, scoped test audit and remaining commercial evidence.
+
+**Strategic consolidation:** [Cycle 9 architecture and portfolio](docs/STRATEGIC_CONSOLIDATION_CYCLE9.md) — consolidated artifact generation and independent in-memory audit.
+
+**Operational optimization:** [Cycle 8 performance and recovery](docs/OPERATIONAL_OPTIMIZATION_CYCLE8.md) — measured local release efficiency and failure-safe publication.
+
+**Offline release preview:** [Cycle 7 packaging and security boundaries](docs/ENTERPRISE_RELEASE_CYCLE7.md) — deterministic synthetic ZIP and exact replay without deployment.
+
+**Enterprise assets:** [Cycle 6 due diligence and asset inventory](docs/ENTERPRISE_ASSET_CYCLE6.md) — committed-tree evidence, dependency review and remaining clearance obligations.
+
+**Commercial activation:** [Cycle 5 portfolio and launch audit](docs/COMMERCIAL_ACTIVATION_CYCLE5.md) — offline artifact consistency, sales and investor drafts, and unverified launch criteria.
+
+**Customer demonstration:** [Cycle 4 enterprise pilot and onboarding](docs/ENTERPRISE_COMMERCIAL_CYCLE4.md) — locally generated, replay-bound synthetic product demo and proposed acceptance criteria.
+
+**Commercial product preparation:** [Cycle 3 offer, scope and economics](docs/COMMERCIAL_PRODUCT_CYCLE3.md) — offline, evidence-gated pilot planning.
+
+**Commercial TGA:** [Cycle 2 review handoff](docs/COMMERCIAL_REVIEW_CYCLE2.md) — independent finite gap calculation and reproducible review packet.
+
+**Commercial pilot:** [Cross-repository synthetic reproducibility evidence](docs/COMMERCIAL_PILOT_EVIDENCE.md) — native MathOS sample and commercial gap model plus HedgeOps abstention checks, manually replayable without API keys.
+
+**Manual local TGA × MathOS:** [Three-tab workbench](docs/TGA_MATHOS_WORKBENCH.md) — map, exact gap analysis and native MathOS replay without paid APIs or scheduled Actions.
+
 
 Experimental temporal intelligence and strategic hedge-operations decision-support framework.
 
