@@ -50,7 +50,8 @@ class ScheduledAssuranceTests(unittest.TestCase):
 
     def test_all_crons_are_distinct_and_supported(self):
         self.assertEqual(set(CADENCES.values()), {'ten-minute', 'daily', 'monthly', 'quarterly'})
-        workflow = Path('.github/workflows/scheduled-assurance.yml').read_text()
+        from scripts.workflow_layout import workflow_file
+        workflow = workflow_file(Path(__file__).resolve().parents[1], 'scheduled-assurance.yml').read_text()
         for cron in CADENCES:
             self.assertIn("cron: '" + cron + "'", workflow)
 
