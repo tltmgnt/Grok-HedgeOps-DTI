@@ -1,4 +1,5 @@
 """Experimental exact finite Boolean oracle; no execution or proof authority."""
+from . import strict_equal
 from hashlib import sha256
 import json
 import re
@@ -134,6 +135,6 @@ def analyze(model):
 
 
 def replay(model, submitted):
-    if submitted != analyze(model):
+    if not strict_equal(submitted, analyze(model)):
         raise ValueError('Bitset report mismatch')
     return True

@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import zipfile
 
-from tga_core import bitset, dynamic, optimization, persistence, provenance, structural
+from tga_core import bitset, dynamic, optimization, persistence, provenance, structural, strict_equal
 
 MAX_INPUT = 512 * 1024
 MAX_REPORT = 4 * 1024 * 1024
@@ -90,7 +90,7 @@ def run(request, root=None):
 
 
 def replay(request, submitted, root=None):
-    if canonical(submitted) != canonical(run(request, root)):
+    if not strict_equal(submitted, run(request, root)):
         raise ValueError('Review report mismatch')
     return True
 

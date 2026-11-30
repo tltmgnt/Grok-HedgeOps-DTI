@@ -1,4 +1,5 @@
 """Offline, model-relative temporal review; never changes evidence or authority."""
+from . import strict_equal
 from copy import deepcopy
 
 from . import fingerprint, snapshot, timestamp
@@ -111,6 +112,6 @@ def analyze_at(model, events, asof, engine):
 
 def replay(model, events, before, after, report):
     """Bind the delta to the supplied model, event history and exact times."""
-    if report != compare(model, events, before, after):
+    if not strict_equal(report, compare(model, events, before, after)):
         raise ValueError("Temporal report mismatch")
     return True

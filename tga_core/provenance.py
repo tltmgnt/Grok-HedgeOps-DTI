@@ -1,5 +1,7 @@
 """Offline TGA/TECT register adapter; no trust or promotion authority."""
+from . import strict_equal
 from copy import deepcopy
+from functools import lru_cache
 from pathlib import Path
 
 from . import fingerprint, snapshot, timestamp
@@ -41,6 +43,14 @@ def review(model, events, register, bindings, asof, root):
             raise ValueError("Register collection exceeds bound: " + name)
     # The native checker recursively walks AND dependencies. Require a bounded
     # acyclic graph and cap the number of walk visits, including repeated paths.
+    for claim in register["claims"]:
+        if (not isinstance(claim, dict) or not isinstance(claim.get("id"), str)
+                or not claim["id"].strip() or type(claim.get("version")) is not int
+                or claim["version"] < 1):
+            raise ValueError("Invalid TECT claim identity or version")
+    for row in register["evidence"] + register["reviews"]:
+        if not isinstance(row, dict) or type(row.get("claim_version")) is not int or row["claim_version"] < 1:
+            raise ValueError("Invalid TECT evidence/review version")
     claims = {c["id"]: c for c in register["claims"]}
     if len(claims) != len(register["claims"]):
         raise ValueError("Duplicate TECT claim")
@@ -52,7 +62,8 @@ def review(model, events, register, bindings, asof, root):
         if visits > 4096 or key in active or key not in claims:
             raise ValueError("Invalid or over-budget TECT dependencies")
         deps = claims[key].get("dependencies")
-        if not isinstance(deps, list) or len(deps) > 64:
+        if (not isinstance(deps, list) or len(deps) > 64
+                or any(not isinstance(d, str) for d in deps) or len(set(deps)) != len(deps)):
             raise ValueError("Invalid TECT dependencies")
         for dep in deps:
             walk(dep, active | {key})
@@ -67,6 +78,7 @@ def review(model, events, register, bindings, asof, root):
     evidence = {e["id"]: e for e in register["evidence"]}
     # Independently of the native declared-state check, require scoped PASS
     # and no contested/failed evidence on every reachable TECT dependency.
+    @lru_cache(maxsize=None)
     def usable_claim(key):
         claim = claims[key]
         rows = [e for e in evidence.values() if e["claim_id"] == key]
@@ -131,6 +143,6 @@ def review(model, events, register, bindings, asof, root):
 
 
 def replay(model, events, register, bindings, asof, root, report):
-    if report != review(model, events, register, bindings, asof, root):
+    if not strict_equal(report, review(model, events, register, bindings, asof, root)):
         raise ValueError("Provenance report mismatch")
     return True

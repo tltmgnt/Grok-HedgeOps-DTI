@@ -1,4 +1,5 @@
 """Bounded H0/H1 flag-complex persistence over F2, offline and advisory."""
+from . import strict_equal
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -118,6 +119,6 @@ def analyze(matrix):
 
 
 def replay(matrix, submitted):
-    if submitted != analyze(matrix):
+    if not strict_equal(submitted, analyze(matrix)):
         raise ValueError('Persistence report mismatch')
     return True
