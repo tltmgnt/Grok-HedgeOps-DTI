@@ -48,6 +48,28 @@ class UnifiedTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'subprocess failed'):
                     u.run(root, ['-c', u.TEST_SCRIPT, pattern, '1'], root, io.StringIO())
 
+    def test_workbench_suite_scope_and_pins(self):
+        baseline = u.workbench_suites(False)
+        candidate = u.workbench_suites(True)
+        self.assertEqual(baseline, {'test_tga_report_types.py': 3, 'test_tga_http.py': 8,
+                                    'test_tga_source_trust.py': 6})
+        self.assertEqual(candidate, {'test_tga_report_types.py': 3, 'test_tga_http.py': 8})
+        for name in baseline:
+            self.assertIn('tests/' + name, u.HEDGEOPS)
+        self.assertIn('tools/tga_workbench.html', u.HEDGEOPS)
+
+    def test_http_failure_blocks_profile_report(self):
+        import json
+        def run(root, args, mathos, stream):
+            if args[0] == 'tools/enterprise_acceptance.py':
+                return json.dumps({'sha256': u.ACCEPTANCE_SHA, 'report': {'scoped_tests_passed': 56}})
+            if 'test_tga_http.py' in args:
+                raise ValueError('injected HTTP failure')
+            return ''
+        with patch.object(u, 'stage', return_value={}), patch.object(u, 'run', side_effect=run):
+            with self.assertRaisesRegex(ValueError, 'injected HTTP failure'):
+                u.profile(Path('unused'), Path('unused'), b'archive', False, io.StringIO())
+
     def test_bad_archive_stops_before_profiles(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / 'bad.zip'
