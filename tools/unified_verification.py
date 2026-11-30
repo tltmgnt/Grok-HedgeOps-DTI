@@ -44,6 +44,8 @@ tests/test_operational_recovery.py 674b6e10b393d9bcdaf6757be644293f5e24b534
 tests/test_pilot_scope.py fe528544b409a1bd2fa176f87a5264027b07e28f
 tests/test_release_consolidation.py 7a6c77f8115390678a894a84bbcee691a9adda43
 tests/test_tga_report_types.py a78a1ea52b9e65118120cf00d588a8cc28dc1b82
+tests/test_tga_http.py 05ceedc2fe3f8a640fbed05c17fcf008ce3e5c8c
+tests/test_tga_source_trust.py 656015c3ca26bdac8156d9d0c2199853298b0e94
 tools/commercial_pilot.py b8c3a347b109c4f5465f55d81e3824ef5b0c9d45
 tools/commercial_review.py 7f60b3138adcbdf0f2d149302d3994d90bc6ee90
 tools/customer_demo.py 533e9bafe3b9aa58b1e71bd002a3698eb2326180
@@ -53,6 +55,7 @@ tools/launch_readiness.py 3a8978e2247f507a67b0f455e19f2dbf18639de8
 tools/offline_release.py 87297d45e78abf34b321b0ecfbee58e297ebf3f6
 tools/pilot_scope.py 5445fe0e8423d3097544b07671c9ec414ecf2e36
 tools/tga_workbench.py a918bbf437629ce4859ae9f089555a0598fe6735
+tools/tga_workbench.html 16929d4812e2de2ca00ca63b68472e560e134a79
 ''')
 ARCHIVE_SHA = '03e97b86e68c2303c80ab671d485872eedc534961b1f99552b6dce16345883b6'
 ACCEPTANCE_SHA = '48cd80486b80684ab8da1cd011459928cb5151096d28b07132841920e1323cfc'
@@ -106,6 +109,14 @@ def run(root, args, mathos, stream):
     return result.stdout
 
 
+def workbench_suites(candidate):
+    suites = {'test_tga_report_types.py': 3, 'test_tga_http.py': 8}
+    # Production source pins intentionally reject the locally patched candidate.
+    if not candidate:
+        suites['test_tga_source_trust.py'] = 6
+    return suites
+
+
 def profile(hedgeops, mathos, archive_data, candidate, stream):
     with tempfile.TemporaryDirectory(prefix='remetheon-verification-') as tmp:
         root = Path(tmp)
@@ -122,10 +133,14 @@ def profile(hedgeops, mathos, archive_data, candidate, stream):
                   'test_tga_theorem.py': 19 if candidate else 14}
         for filename, count in native.items():
             run(m, ['-c', TEST_SCRIPT, filename, str(count)], m, stream)
-        run(h, ['-c', TEST_SCRIPT, 'test_tga_report_types.py', '3'], m, stream)
+        workbench = workbench_suites(candidate)
+        for filename, count in workbench.items():
+            run(h, ['-c', TEST_SCRIPT, filename, str(count)], m, stream)
         return {'profile': 'LOCAL_PATCH_CANDIDATE' if candidate else 'UPSTREAM_SOURCE_BASELINE',
                 'commercial_passed': 56, 'native_passed': sum(native.values()),
-                'workbench_passed': 3, 'total_passed': 59 + sum(native.values()),
+                'workbench_passed': sum(workbench.values()), 'workbench_suites': workbench,
+                'source_trust_scope': 'BASELINE_ONLY_NOT_APPLICABLE' if candidate else 'TESTED_LOCAL_GIT_FIXTURE',
+                'total_passed': 56 + sum(native.values()) + sum(workbench.values()),
                 'skipped': 0, 'commercial_acceptance_sha256': result['sha256'],
                 'source_sha256': source_hashes, 'upstream_patch_applied': False,
                 'known_entailment_type_defect': 'PATCH_TESTED_LOCALLY' if candidate else 'OPEN'}
@@ -138,7 +153,7 @@ def audit(hedgeops, mathos, archive, candidate, stream):
     results = [profile(hedgeops, mathos, data, False, stream)]
     if candidate is not None:
         results.append(profile(hedgeops, candidate, data, True, stream))
-    report = {'schema': 'unified-verification/1', 'profiles': results,
+    report = {'schema': 'unified-verification/2', 'profiles': results,
               'release_sha256': ARCHIVE_SHA, 'python': sys.version.split()[0],
               'launch_disposition': 'HOLD', 'commercial_gates_closed': 0,
               'mathematical_certification': False, 'launch_authorized': False,
