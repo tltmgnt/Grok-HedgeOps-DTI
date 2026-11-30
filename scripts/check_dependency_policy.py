@@ -6,10 +6,10 @@ import re
 
 from packaging.requirements import Requirement
 
-if __package__:
-    from .workflow_layout import workflow_paths
-else:
+if __name__ == '__main__':
     from workflow_layout import workflow_paths
+else:
+    from scripts.workflow_layout import workflow_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 
