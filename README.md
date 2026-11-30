@@ -8,7 +8,7 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
-**Manual local TGA × MathOS:** [Three-tab workbench](docs/TGA_MATHOS_WORKBENCH.md) — map, exact gap analysis and native MathOS replay without paid APIs or scheduled Actions.
+**Local TGA × MathOS:** [Zero-key demo and three-tab workbench](docs/TGA_MATHOS_WORKBENCH.md) for exact gap analysis and native MathOS replay.
 
 
 Experimental temporal intelligence and strategic hedge-operations decision-support framework.
@@ -49,7 +49,11 @@ Choose a path for [independent prototype review, comparative research, or operat
 
 ## Quick start
 
-Requires Python 3.10+ and an xAI API account with API credits (separate from SuperGrok).
+For a first run, use the [offline TGA demo](docs/TGA_MATHOS_WORKBENCH.md#run-the-offline-demo). It requires Python 3.10+, Git, and a pinned local MathOS checkout. For an offline advisory example using synthetic bars, see [Decision Topology v1](docs/DECISION_TOPOLOGY_V1.md#entry-points).
+
+### Optional xAI-backed agent
+
+The agent requires Python 3.10+ and an xAI API account with API credits (separate from SuperGrok).
 
 ```bash
 git clone https://github.com/tltmgnt/Grok-HedgeOps-DTI.git
@@ -70,15 +74,15 @@ python agent.py "Evaluate the risks and timing of launching a new product."
 
 The agent requests a JSON report with observations, evidence, assumptions, gaps, options, risks, recommendations and verification conditions. Structured-output validation is covered by `tests/test_agent_validation.py`; validation of structure does not establish factual correctness. Outputs are hypotheses, not verified facts.
 
-## Purchase Now — manual paper request
+## Purchase Now paper request
 
-GitHub Actions → **Offline Paper Trading** → **Run workflow** → choose `purchase_now`, enter an uppercase `symbol` and `notional_usd` (up to $200). Download the `purchase-now-paper-request` JSON artifact to review the proposed purchase intent. Run `simulate` instead to execute the existing offline synthetic-price simulation.
+The **Offline Paper Trading** workflow is archived in [`.github/workflows-paused/`](.github/workflows-paused). Use the local CLI below to create a request for human review.
 
 The generic `purchase_now` choice creates a **pending human-review request only**. It does **not** buy securities, submit a simulated broker order, check quotes or balances, connect to exchanges, or act on a trading signal. No broker credentials are used. For CLI use: `python purchase_now.py --symbol SPY --notional 25 --output purchase-request.json`. See [paper-trading documentation](docs/PAPER_TRADING.md).
 
 ## Broker connectivity and live Purchase Now
 
-The Actions workflow now has separate `alpaca_paper_buy` and `alpaca_live_buy` options. The Alpaca adapter uses the official account, asset and order REST endpoints. It checks the account is active, unblocked, has sufficient cash and buying power, and that the symbol is tradable and supports fractional notional orders. It submits a **market buy** of $1–$200 using a client order ID; this is a real order when `alpaca_live_buy` is selected. Market orders can fill at unexpected prices and may be rejected or unfilled.
+The archived Actions workflow defines separate `alpaca_paper_buy` and `alpaca_live_buy` options. The Alpaca adapter uses the official account, asset and order REST endpoints. It checks the account is active, unblocked, has sufficient cash and buying power, and that the symbol is tradable and supports fractional notional orders. It submits a **market buy** of $1–$200 using a client order ID; this is a real order when `alpaca_live_buy` is selected. Market orders can fill at unexpected prices and may be rejected or unfilled.
 
 **Before using live mode:** configure GitHub Actions environment `broker-purchase-approval` with required human reviewers and deployment-branch restrictions, then provision `ALPACA_API_KEY` and `ALPACA_API_SECRET` as environment secrets, and set the protected environment variable `ALPACA_LIVE_TRADING_ENABLED=true` to opt in. Live mode additionally requires the exact manual workflow input `I AUTHORIZE LIVE BUY`. **Never** use production credentials for paper mode or share secrets in issues or logs. Configure and test this environment yourself; the repository cannot configure your brokerage or GitHub approval settings. Review order status directly in Alpaca after submission, especially if a workflow fails or times out. A workflow retry may create another order, so avoid retries until reconciled.
 
@@ -86,7 +90,7 @@ Other requested brokers are tracked in `broker_connectivity.py` with explicit fa
 
 ## Position-loss monitoring (read-only)
 
-A separate **Read-only Position Loss Monitor** GitHub Actions workflow monitors Alpaca account positions and flags unrealized losses against broker-reported cost basis. Defaults: warning at **5%**, critical at **10%**. These are illustrative alert thresholds, **not** automatic stop-loss orders. The monitor never submits, cancels or modifies broker orders.
+The archived **Read-only Position Loss Monitor** GitHub Actions workflow defines checks for Alpaca account positions and flags unrealized losses against broker-reported cost basis. Defaults: warning at **5%**, critical at **10%**. These are illustrative alert thresholds, **not** automatic stop-loss orders. The monitor never submits, cancels or modifies broker orders.
 
 To configure, create the GitHub Actions environment `broker-monitoring`, restrict deployment branches to `main`, and add **dedicated read-only-capable** account credentials as environment secrets `MONITOR_ALPACA_API_KEY` and `MONITOR_ALPACA_API_SECRET`. Broker API key permissions vary; do not assume a key is read-only unless your broker enforces that permission. Optionally set `HEDGEOPS_ALERT_WEBHOOK` to a **private** HTTPS notification endpoint accepting a JSON `text` field. The webhook sends symbol and loss percentages; protect it as sensitive. For scheduled monitoring, `MONITOR_SCHEDULE_MODE` defaults to `paper`; set it to `live` only after you have explicitly chosen to monitor a live account with appropriate credentials. Scheduled checks run every 30 minutes on weekdays during a broad UTC market-hours window, including times when markets may be closed. They can be delayed or skipped. Manual dispatch allows paper/live selection and threshold inputs.
 
@@ -130,8 +134,7 @@ See [the paper experiment runbook](docs/AUTONOMOUS_PAPER_SESSIONS.md) for
 dedicated paper credentials, scheduled runs, the kill switch, fixed entry/exit
 rules, account-equity loss and exposure entry gates, current-data quote checks,
 optional persistent worker, and evaluation limits.
-Scheduled paper execution is enabled by default after merging this version unless
-repository/environment variables disable it. Real-money execution is not enabled.
+The scheduled paper-session workflow definition is archived in `.github/workflows-paused/`.
 
 For manual choices, see [paper purchases and decision analysis](docs/MANUAL_PAPER_PURCHASES.md).
 The manual workflow records analysis before broker approval/submission; it supports

@@ -108,6 +108,28 @@ def presets(engine):
             for name, graph in engine[0].models().items()}
 
 
+def run_demo(engine):
+    """Analyze and replay a synthetic product-readiness dependency graph."""
+    model = {
+        "schema": 1,
+        "goal": "review_ready",
+        "claims": {
+            "cli_check": {"state": "open", "routes": []},
+            "browser_check": {"state": "open", "routes": []},
+            "contract": {"state": "open", "routes": []},
+            "offline_demo": {
+                "state": "derived", "routes": [["cli_check"], ["browser_check"]],
+            },
+            "review_ready": {
+                "state": "derived", "routes": [["offline_demo", "contract"]],
+            },
+        },
+    }
+    report = analyze(model, engine)
+    verification = verify(model, report, engine)
+    return {"model": model, "report": report, "verification": verification}
+
+
 def handler(engine, port):
     allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
@@ -168,10 +190,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mathos", required=True, type=Path, help="Trusted, pinned local MathOS checkout")
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--demo", action="store_true", help="Print a replayed synthetic report without starting the server")
     args = parser.parse_args()
-    if not 1024 <= args.port <= 65535:
+    if not args.demo and not 1024 <= args.port <= 65535:
         parser.error("Choose a port between 1024 and 65535")
-    engine = load_mathos(args.mathos)
+    try:
+        engine = load_mathos(args.mathos)
+        if args.demo:
+            print(json.dumps(run_demo(engine), indent=2, allow_nan=False))
+            return
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        parser.error(str(exc))
     with HTTPServer(("127.0.0.1", args.port), handler(engine, args.port)) as server:
         print(f"Local TGA workbench: http://127.0.0.1:{args.port}", flush=True)
         try:

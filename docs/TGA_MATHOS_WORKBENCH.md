@@ -4,20 +4,39 @@ An operator-run local research workbench for finite authored AND/OR proof depend
 It calls MathOS's actual exact antichain solver, separate finite truth-table checker
 and report replay; no substitute solver, model provider, trading interface or schedule.
 
-## Start manually (Python 3.10+, Git)
+## Run the offline demo
 
-From a local checkout of Grok-HedgeOps-DTI, with a trusted sibling MathOS checkout:
+Use Python 3.10+ and Git. From the root of your Grok-HedgeOps-DTI checkout, clone
+MathOS as a sibling and pin it to the supported commit:
 
     git clone https://github.com/tltmgnt/MathOS.git ../MathOS
     git -C ../MathOS checkout --detach 65f3925ea9c98acc8b54774c72d4300766ffdbf3
-    python tools/tga_workbench.py --mathos ../MathOS
 
 If the sibling repository already exists, skip the clone. Check out the documented
 revision in a separate worktree if necessary; do not overwrite local changes.
-Open http://127.0.0.1:8766. Stop the local server with Ctrl+C.
 Only trusted local MathOS code is supported. The program verifies the Git revision
 and rejects changed/untracked files under mathos/. No dependency download or
 installation occurs at runtime. The referenced native modules use the standard library.
+
+Run the synthetic demo and save its JSON output:
+
+    python -I -S tools/tga_workbench.py --mathos ../MathOS --demo > tga-demo.json
+
+The command exits after analyzing and replaying the graph. The JSON contains
+`model`, `report`, and `verification`. In this example, review readiness requires
+a versioned contract plus either a CLI check or a browser check. The minimal
+completion sets are `[browser_check, contract]` and `[cli_check, contract]`.
+The minimal blocking sets are `[contract]` and `[browser_check, cli_check]`.
+Expect `report.packet.finite_oracle.assignments_checked` to be `8` and
+`verification.replay.reproduced` to be `true`. Use this packet as a sample of
+the report format. The graph represents an illustrative review, and its open
+leaves are authored inputs.
+
+## Open the browser workbench
+
+    python tools/tga_workbench.py --mathos ../MathOS
+
+Open http://127.0.0.1:8766. Stop the local server with Ctrl+C.
 
 ## Three tabs
 
@@ -47,6 +66,8 @@ public proxy. Local CPU/memory are still consumed during manual use.
 Limits: 64 nodes, 256 dependency references, 10 open leaves, 512 KiB requests,
 300,000 solver work units. The independent oracle is required to pass.
 Native MathOS commit: https://github.com/tltmgnt/MathOS/commit/65f3925ea9c98acc8b54774c72d4300766ffdbf3
+
+See the [portfolio capability map](portfolio/INTEGRATION.md#mathos-and-hedgeops-capability-map) for the code, supported inputs, and current integration gaps.
 
 The result is a finite graph calculation, not kernel verification of mathematical
 truth, a topological invariant calculation, independent scientific acceptance,

@@ -1,7 +1,10 @@
 """Manual tests; no network, API credentials or hosted runner required."""
 import importlib.util
+import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[1] / "tools" / "tga_workbench.py"
@@ -79,6 +82,26 @@ class NativeTests(unittest.TestCase):
             r = workbench.analyze(model, self.engine)
             self.assertEqual(r["packet"]["finite_oracle"]["status"], "PASS")
             self.assertTrue(workbench.verify(model, r, self.engine)["replay"]["reproduced"])
+
+    def test_offline_demo_command(self):
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", str(SOURCE), "--mathos",
+             os.environ["MATHOS_CHECKOUT"], "--demo"],
+            capture_output=True, text=True, check=True, timeout=15,
+        )
+        bundle = json.loads(result.stdout)
+        report = bundle["report"]
+        packet = report["packet"]
+        self.assertEqual(report["mathos_revision"], workbench.MATHOS_REVISION)
+        self.assertEqual(bundle["model"]["goal"], "review_ready")
+        self.assertEqual(packet["minimal_completion_sets"],
+                         [["browser_check", "contract"], ["cli_check", "contract"]])
+        self.assertEqual(packet["minimal_blocking_sets"],
+                         [["contract"], ["browser_check", "cli_check"]])
+        self.assertEqual(packet["common_to_all_modeled_routes"], ["contract"])
+        self.assertEqual(packet["finite_oracle"]["assignments_checked"], 8)
+        self.assertTrue(bundle["verification"]["replay"]["reproduced"])
+        self.assertFalse(report["execution_authorized"])
 
 
 if __name__ == "__main__":
