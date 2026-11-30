@@ -138,3 +138,82 @@ def test_unexpected_exception_is_blocked_without_echoing_message():
     assert outcomes["a"]["failure"]["category"] == "unknown"
     assert outcomes["publish"]["status"] == "blocked"
     assert "private-value" not in str(outcomes)
+
+
+def locked(name, version, marker="", hash_char="a"):
+    return (f"{name}=={version}{marker} \\\n"
+            f"    --hash=sha256:{hash_char * 64}\n")
+
+
+def test_lock_changes_detect_marker_loss_and_hash_only_change():
+    before = (locked("OpenAI", "3.46.0") +
+              locked("filelock", "4.1.0", " ; python_version < '3.11'") +
+              locked("filelock", "4.2.9", " ; python_version >= '3.11'") +
+              locked("httpx", "0.28.1") + locked("jiter", "0.18.0"))
+    after = (locked("openai", "3.57.0") + locked("filelock", "4.2.9") +
+             locked("httpx", "0.28.1", hash_char="b") +
+             locked("exceptiongroup", "1.3.1"))
+    assert tdr.lock_changes(before, after) == {
+        "openai": "pin-marker-or-extra-changed",
+        "filelock": "pin-marker-or-extra-changed",
+        "httpx": "artifact-hashes-changed",
+        "exceptiongroup": "added",
+        "jiter": "removed",
+    }
+
+
+def test_lock_changes_ignore_provenance_comments_and_hash_order():
+    original = locked("openai", "3.57.0").replace("\n", "\n", 1)
+    second = "    --hash=sha256:" + "b" * 64
+    first = "    --hash=sha256:" + "a" * 64
+    one = "openai==3.57.0 \\\n" + first + " \\\n" + second + "\n# via inputs\n"
+    two = "openai==3.57.0 \\\n" + second + " \\\n" + first + "\n# via other\n"
+    assert tdr.lock_changes(one, two) == {}
+    assert tdr.lock_changes(original, original) == {}
+
+
+@pytest.mark.parametrize("text", [
+    "openai==3.57.0\n",
+    "--index-url https://example.invalid\n",
+    "openai==3.57.0 \\\n    --hash=sha256:invalid\n",
+])
+def test_unsupported_or_unhashed_lock_fails_closed(text):
+    with pytest.raises(ValueError):
+        tdr.lock_snapshot(text)
+
+
+def test_impact_walk_handles_relative_imports_cycles_and_aliases():
+    old = {"requirements.txt": locked("openai", "3.46.0") +
+           locked("python-dotenv", "1.2.3") + locked("unmapped-package", "1")}
+    new = {"requirements.txt": locked("openai", "3.57.0") +
+           locked("python-dotenv", "1.2.4") + locked("unmapped-package", "2")}
+    sources = {
+        "pkg/adapter.py": "import openai\nfrom . import service\n",
+        "pkg/service.py": "from .adapter import call\n",
+        "pkg/config.py": "from dotenv import load_dotenv\n",
+        "tests/test_service.py": "from pkg.service import run\n",
+        "tests/test_config.py": "import pkg.config\n",
+        "other.py": "import math\n",
+        "dynamic.py": "import importlib\nimportlib.import_module('unknown')\n",
+        "invalid.py": "def incomplete(",
+    }
+    result = tdr.analyze_impact(old, new, sources)
+    assert result["direct_importers"] == {"pkg/adapter.py": ["openai"],
+                                          "pkg/config.py": ["python-dotenv"]}
+    assert result["downstream_importers"] == [
+        "pkg/service.py", "tests/test_config.py", "tests/test_service.py"]
+    assert result["affected_test_files"] == ["tests/test_config.py", "tests/test_service.py"]
+    assert result["packages_without_static_match"] == ["unmapped-package"]
+    assert result["incomplete_source_analysis"] == [
+        {"path": "dynamic.py", "reason": "dynamic-or-wildcard-import"},
+        {"path": "invalid.py", "reason": "unparsed-source"}]
+    assert result["mandatory_gates"] == sorted(tdr.GRAPH["publish-patch"])
+
+
+def test_no_detected_impact_never_removes_validation_gates():
+    lock = {"requirements.txt": locked("openai", "3.57.0")}
+    result = tdr.analyze_impact(lock, lock, {"other.py": "import math"})
+    assert not result["direct_importers"]
+    assert not result["downstream_importers"]
+    assert len(result["mandatory_gates"]) == 9
+    assert result["mode"] == "advisory-full-validation-required"
