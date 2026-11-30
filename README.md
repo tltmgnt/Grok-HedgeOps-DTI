@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Enterprise trust:** [Cycle 15 native source integrity and handoff](docs/ENTERPRISE_TRUST_CYCLE15.md) — pinned source-byte loading and import isolation.
+
 **Workbench security:** [Cycle 14 live HTTP integration](docs/WORKBENCH_SECURITY_CYCLE14.md) — strict request framing, body deadline and native replay tests.
 
 **Unified verification:** [Cycle 13 baseline and candidate acceptance](docs/UNIFIED_VERIFICATION_CYCLE13.md) — pinned-source manual regression profiles and release replay.

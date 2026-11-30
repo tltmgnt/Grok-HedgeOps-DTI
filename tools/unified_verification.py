@@ -52,7 +52,7 @@ tools/ip_inventory.py 93bdc021e212ac15970f020bb1707f09de2bbda5
 tools/launch_readiness.py 3a8978e2247f507a67b0f455e19f2dbf18639de8
 tools/offline_release.py 87297d45e78abf34b321b0ecfbee58e297ebf3f6
 tools/pilot_scope.py 5445fe0e8423d3097544b07671c9ec414ecf2e36
-tools/tga_workbench.py 6eba43c0f6ca183106dfff81c0310ab5f801a818
+tools/tga_workbench.py a918bbf437629ce4859ae9f089555a0598fe6735
 ''')
 ARCHIVE_SHA = '03e97b86e68c2303c80ab671d485872eedc534961b1f99552b6dce16345883b6'
 ACCEPTANCE_SHA = '48cd80486b80684ab8da1cd011459928cb5151096d28b07132841920e1323cfc'
