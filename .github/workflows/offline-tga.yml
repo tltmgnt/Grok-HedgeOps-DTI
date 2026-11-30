@@ -1,0 +1,42 @@
+name: Offline TGA validation
+
+on:
+  pull_request:
+    branches: [cycle15/tga-persistence]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-tga-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  offline-tga:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'cycle16/tga-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tltmgnt/MathOS
+          ref: 65f3925ea9c98acc8b54774c72d4300766ffdbf3
+          path: .ci-mathos
+          persist-credentials: false
+      - name: Run TGA and synthetic evidence checks
+        env:
+          MATHOS_CHECKOUT: ${{ github.workspace }}/.ci-mathos
+        run: |
+          python3 -B - <<'PY'
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_tga*.py")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or not result.wasSuccessful() or result.skipped:
+              raise SystemExit("TGA checks failed or were skipped")
+          PY
+          python3 -B -m tools.tga_compare --mathos "$MATHOS_CHECKOUT" --repetitions 1
+          python3 -B evidence_tect/check.py --self-test
