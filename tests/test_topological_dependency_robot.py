@@ -27,8 +27,7 @@ def test_failed_dependency_blocks_descendants_not_independent_branch():
 
 
 def test_full_graph_requires_every_gate():
-    for broken in ("resolve-runtime", "resolve-dev", "reproducibility",
-                   "runtime-smoke", "test-3.10", "test-3.12", "test-3.13", "audit"):
+    for broken in set(tdr.GRAPH) - {"publish-patch"}:
         def fail():
             raise ValueError("failure")
         actions = {node: lambda: None for node in tdr.GRAPH}
@@ -53,3 +52,26 @@ def test_cycles_fail_before_any_action():
         tdr.execute_graph({"a": ("b",), "b": ("a",)},
                           {"a": lambda: calls.append("a"), "b": lambda: calls.append("b")})
     assert calls == []
+
+
+def test_manifest_floor_preserves_other_inputs(tmp_path):
+    path = tmp_path / "requirements.in"
+    path.write_bytes(b"openai>=3.42.1,<4\r\npython-dotenv>=1.2.4,<2\r\nhttpx>=0.27,<1\r\n")
+    tdr.prepare_manifest(path, "3.57.0")
+    assert path.read_bytes() == b"openai>=3.57.0,<4\r\npython-dotenv>=1.2.4,<2\r\nhttpx>=0.27,<1\r\n"
+    tdr.prepare_manifest(path, "3.57.0")
+    assert path.read_bytes().startswith(b"openai>=3.57.0,<4\r\n")
+
+
+@pytest.mark.parametrize("constraint,target", [
+    ("openai>=3.57.0,<4\n", "3.46.0"),
+    ("openai==3.46.0\n", "3.57.0"),
+    ("openai>=3.46.0,<4\nopenai>=3.46.0,<4\n", "3.57.0"),
+    ("openai>=3.46.0,<4\n", "4.0.0"),
+])
+def test_manifest_refuses_unreviewed_change(tmp_path, constraint, target):
+    path = tmp_path / "requirements.in"
+    path.write_text(constraint)
+    with pytest.raises(ValueError):
+        tdr.prepare_manifest(path, target)
+    assert path.read_text() == constraint
