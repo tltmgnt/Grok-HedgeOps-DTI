@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Mathematical integrity:** [Cycle 12 tested upstream correction](docs/MATHEMATICAL_INTEGRITY_CYCLE12.md) — native strict certificate validation candidate, not applied upstream.
+
 **Native technical acceptance:** [Cycle 11 native engine verification](docs/NATIVE_ACCEPTANCE_CYCLE11.md) — original MathOS tests, strict workbench report comparison and remaining gaps.
 
 **Enterprise acceptance:** [Cycle 10 consolidated readiness dossier](docs/ENTERPRISE_ACCEPTANCE_CYCLE10.md) — manual release verification, scoped test audit and remaining commercial evidence.
