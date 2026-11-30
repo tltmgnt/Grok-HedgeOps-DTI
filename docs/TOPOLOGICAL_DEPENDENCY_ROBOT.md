@@ -156,3 +156,54 @@ The added regression fixtures exercise Python marker loss, hash-only
 changes, package additions/removals, aliases, cyclic and relative imports,
 unparseable source, and the no-change case. The actual repair candidate
 and full matrix have not been executed in the connector environment.
+
+
+## TDR-06: evidence-aware repair history
+
+The optional local history tool stores summarized completed robot reports
+in a SQLite database outside the repository. It uses a transactional
+SHA-256 hash chain. No credentials, raw logs, arbitrary repair commands,
+model outputs or trading records are copied into the ledger. It stores
+the report digest, base commit, requested SDK version, recorded gate
+states, known failure categories, and available dependency/patch digests.
+
+After running TDR in a disposable environment, explicitly record its
+evidence in a trusted local directory. A candidate-ready report requires
+the corresponding patch bytes and all current validation gates marked
+passed; a failed run must not carry an unrevoked candidate patch.
+Failures before a base commit is established cannot be recorded.
+
+```sh
+# Record a failed run (no candidate patch).
+python scripts/repair_history.py --ledger /path/to/private/repair.sqlite record /tmp/tdr-01-review/evidence.json
+# Alternatively, record a candidate-ready report and its matching patch.
+python scripts/repair_history.py --ledger /path/to/private/repair.sqlite record /tmp/tdr-01-review/evidence.json --patch /tmp/tdr-01-review/repair.patch
+# Review previous incidents for an SDK target.
+python scripts/repair_history.py --ledger /path/to/private/repair.sqlite lookup --target 3.57.0
+# Verify against a chain head retained independently of the database.
+python scripts/repair_history.py --ledger /path/to/private/repair.sqlite --expected-head HEAD_SHA256 verify
+# Revoke a report without erasing its historical record.
+python scripts/repair_history.py --ledger /path/to/private/repair.sqlite --expected-head HEAD_SHA256 revoke REPORT_SHA256 --reason new-security-finding
+```
+
+HEAD_SHA256 and REPORT_SHA256 are placeholders. Retain the returned head
+in a separate trusted record after each append. Use a private directory
+with restricted permissions; the database is not encrypted by this tool.
+The hash chain detects inconsistent edits but cannot by itself prove
+authorship, truthful test execution, or resist an attacker who can
+rewrite the whole database and its external checkpoint. The patch digest
+check establishes byte consistency, not patch safety. The ledger records
+claims from local reports; it does not independently replay them.
+
+Revocations are appended, never used to erase the original record. A
+revoked report stays visible with its reason; duplicate byte-identical
+reports and repeated revocations are rejected. All lookups are advisory
+and require fresh validation. No stored outcome is read by the robot
+as a gate waiver, automatic retry, merge authorization or executable
+repair. The operator explicitly consults history before a new run.
+This design is independent of ChatGPT personalization or memory.
+
+Regression fixtures cover gate completeness, patch digest matching,
+revocation, tamper detection, stale checkpoints, sensitive-field omission,
+duplicate handling and consistency with the current robot graph.
+These tests have not yet been executed in the connector environment.
