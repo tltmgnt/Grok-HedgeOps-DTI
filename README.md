@@ -8,6 +8,8 @@
 The hosted interface requires ChatGPT sign-in and access to the private Site. It supports browser-local research records, evidence fingerprints and workspace export. It is a prototype: no live AI model or repository backend is connected, and it does not establish external validation.
 <!-- research-workbench:end -->
 
+**Commercial activation:** [Cycle 5 portfolio and launch audit](docs/COMMERCIAL_ACTIVATION_CYCLE5.md) — offline artifact consistency, sales and investor drafts, and unverified launch criteria.
+
 **Customer demonstration:** [Cycle 4 enterprise pilot and onboarding](docs/ENTERPRISE_COMMERCIAL_CYCLE4.md) — locally generated, replay-bound synthetic product demo and proposed acceptance criteria.
 
 **Commercial product preparation:** [Cycle 3 offer, scope and economics](docs/COMMERCIAL_PRODUCT_CYCLE3.md) — offline, evidence-gated pilot planning.
