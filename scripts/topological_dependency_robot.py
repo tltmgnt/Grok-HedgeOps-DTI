@@ -4,6 +4,8 @@ Linux only. Run in a disposable, credential-free environment with uv==0.13.5
 and CPython 3.10, 3.12, 3.13 installed. Never pushes or changes the source checkout.
 """
 import argparse
+import ast
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 from graphlib import TopologicalSorter
 import hashlib
@@ -25,8 +27,9 @@ GRAPH = {
     "resolve-runtime": ("prepare-manifest",),
     "resolve-dev": ("resolve-runtime",),
     "reproducibility": ("resolve-dev",),
-    **{f"runtime-{v}": ("reproducibility",) for v in VERSIONS},
-    **{f"test-{v}": ("reproducibility",) for v in VERSIONS},
+    "impact-analysis": ("reproducibility",),
+    **{f"runtime-{v}": ("impact-analysis",) for v in VERSIONS},
+    **{f"test-{v}": ("impact-analysis",) for v in VERSIONS},
     **{f"audit-{v}": (f"test-{v}",) for v in VERSIONS},
     "publish-patch": tuple(f"{kind}-{v}" for kind in ("runtime", "test", "audit") for v in VERSIONS),
 }
@@ -156,6 +159,164 @@ def prepare_manifest(path, target):
     path.write_bytes(re.sub(pattern, f"openai>={target},<4", original).encode("utf-8"))
 
 
+def canonical_package(name):
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def lock_snapshot(text):
+    """Read reviewed uv lock blocks; preserve markers and artifact hash sets."""
+    pins = defaultdict(dict)
+    current = None
+    for raw in text.splitlines():
+        line = raw.strip().removesuffix("\\").strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("--hash="):
+            if current is None or not re.fullmatch(r"--hash=sha256:[0-9a-fA-F]{64}", line):
+                raise ValueError("unexpected artifact hash in lock")
+            name, spec = current
+            pins[name][spec].add(line.lower())
+            continue
+        match = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9_.-]*)(\[[^\]]+\])?==([^\s;]+)(\s*;.+)?", line)
+        if raw[:1].isspace() or not match:
+            raise ValueError("unsupported lock syntax; manual review required")
+        name = canonical_package(match[1])
+        spec = (match[2] or "", match[3], (match[4] or "").strip())
+        if spec in pins[name]:
+            raise ValueError("duplicate lock pin")
+        pins[name][spec] = set()
+        current = name, spec
+    if not pins or any(not hashes for specs in pins.values() for hashes in specs.values()):
+        raise ValueError("lock has missing artifact hashes")
+    return {name: {spec: tuple(sorted(hashes)) for spec, hashes in specs.items()}
+            for name, specs in pins.items()}
+
+
+def lock_changes(before, after):
+    old, new = lock_snapshot(before), lock_snapshot(after)
+    result = {}
+    for name in sorted(old.keys() | new.keys()):
+        if name not in old:
+            result[name] = "added"
+        elif name not in new:
+            result[name] = "removed"
+        elif old[name].keys() != new[name].keys():
+            result[name] = "pin-marker-or-extra-changed"
+        elif old[name] != new[name]:
+            result[name] = "artifact-hashes-changed"
+    return result
+
+
+# Distribution names are not guaranteed to equal import names. These aliases
+# are explicit hints, not authoritative metadata or proof of dependency closure.
+IMPORT_ALIASES = {
+    "python-dotenv": ("dotenv",),
+    "pyyaml": ("yaml",),
+    "pip-audit": ("pip_audit",),
+    "typing-extensions": ("typing_extensions",),
+    "pydantic-core": ("pydantic_core",),
+    "beautifulsoup4": ("bs4",),
+    "pillow": ("PIL",),
+    "scikit-learn": ("sklearn",),
+}
+
+
+def module_aliases(path):
+    parts = path.removesuffix(".py").split("/")
+    if parts[-1] == "__init__":
+        parts.pop()
+    return {".".join(parts[i:]) for i in range(len(parts)) if
+            all(part.isidentifier() for part in parts[i:])}
+
+
+def static_imports(path, source):
+    """Return conservative import names, including imports in lazy branches."""
+    imports, dynamic = set(), False
+    tree = ast.parse(source, filename=path)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            imports.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                package = path.split("/")[:-1]
+                trim = node.level - 1
+                if trim > len(package):
+                    dynamic = True
+                    continue
+                base = package[:len(package) - trim]
+                module = ".".join(base + ([node.module] if node.module else []))
+            else:
+                module = node.module or ""
+            if module:
+                imports.add(module)
+            imports.update(".".join(filter(None, (module, alias.name)))
+                           for alias in node.names if alias.name != "*")
+            if any(alias.name == "*" for alias in node.names):
+                dynamic = True
+        elif isinstance(node, ast.Call):
+            func = node.func
+            if (isinstance(func, ast.Name) and func.id in ("__import__", "import_module", "exec", "eval")
+                    or isinstance(func, ast.Attribute) and func.attr in ("import_module", "exec_module")):
+                dynamic = True
+    return imports, dynamic
+
+
+def analyze_impact(before_locks, after_locks, sources):
+    """Reverse-reachability hints, never an authorization to skip any gate."""
+    changes = {name: lock_changes(before_locks[name], after_locks[name])
+               for name in sorted(before_locks)}
+    packages = set().union(*(set(change) for change in changes.values()))
+    aliases = defaultdict(set)
+    for path in sources:
+        for alias in module_aliases(path):
+            aliases[alias].add(path)
+    roots = defaultdict(set)
+    for package in packages:
+        for name in IMPORT_ALIASES.get(package, (package.replace("-", "_"),)):
+            roots[name].add(package)
+    direct, reverse = defaultdict(set), defaultdict(set)
+    incomplete = []
+    for path, source in sorted(sources.items()):
+        try:
+            imports, dynamic = static_imports(path, source)
+        except (SyntaxError, ValueError, UnicodeError, RecursionError):
+            incomplete.append({"path": path, "reason": "unparsed-source"})
+            continue
+        if dynamic:
+            incomplete.append({"path": path, "reason": "dynamic-or-wildcard-import"})
+        for name in imports:
+            parts = name.split(".")
+            for package in roots.get(parts[0], ()):
+                direct[path].add(package)
+            for i in range(1, len(parts) + 1):
+                for provider in aliases.get(".".join(parts[:i]), ()):
+                    if provider != path:
+                        reverse[provider].add(path)
+    affected = set(direct)
+    queue = deque(sorted(affected))
+    while queue:
+        for consumer in sorted(reverse.get(queue.popleft(), ())):
+            if consumer not in affected:
+                affected.add(consumer)
+                queue.append(consumer)
+    matched = set().union(*direct.values()) if direct else set()
+    return {
+        "schema_version": 1,
+        "mode": "advisory-full-validation-required",
+        "lock_changes": changes,
+        "direct_importers": {path: sorted(names) for path, names in sorted(direct.items())},
+        "downstream_importers": sorted(affected - set(direct)),
+        "affected_test_files": sorted(path for path in affected if
+                                      path.startswith("tests/") or path.rsplit("/", 1)[-1].startswith("test_")),
+        "packages_without_static_match": sorted(packages - matched),
+        "incomplete_source_analysis": incomplete,
+        "mandatory_gates": sorted(GRAPH["publish-patch"]),
+        "limitations": ["Import names are heuristic; dynamic and native dependencies may be missed.",
+                        "Local module aliases may overestimate impact; transitive distribution metadata is not resolved.",
+                        "No test or security gate can be skipped using this report."],
+    }
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -211,6 +372,7 @@ def main(argv=None):
                              "add", "--detach", str(checkout), report["base_sha"]], ROOT)
             try:
                 report["original_hashes"] = {name: digest(checkout / name) for name in REPAIR_FILES}
+                before_locks = {name: (checkout / name).read_text() for name in LOCKS}
                 def resolve(source, destination, constraint=None):
                     command = [uv, "pip", "compile", "--universal", "--python-version", "3.10",
                                "--python", interpreters["3.10"], "--generate-hashes",
@@ -224,6 +386,26 @@ def main(argv=None):
                 def reproducibility():
                     run("regenerate-check", [interpreters["3.10"],
                                              "scripts/lock_dependencies.py", "--check"])
+                def impact():
+                    tracked = subprocess.check_output([git, "ls-files", "-z"], cwd=checkout,
+                                                      env=env, timeout=60).decode("utf-8").split("\0")
+                    sources = {}
+                    omitted = []
+                    for name in sorted(set(tracked)):
+                        if not name.endswith(".py"):
+                            continue
+                        path = checkout / name
+                        if path.is_symlink() or not path.is_file() or path.stat().st_size > 2_000_000:
+                            omitted.append({"path": name, "reason": "unsupported-or-oversized-source"})
+                            continue
+                        try:
+                            sources[name] = path.read_text(encoding="utf-8")
+                        except UnicodeError:
+                            omitted.append({"path": name, "reason": "non-utf8-source"})
+                    candidate = {name: (checkout / name).read_text() for name in LOCKS}
+                    result = analyze_impact(before_locks, candidate, sources)
+                    result["incomplete_source_analysis"].extend(omitted)
+                    report["impact_analysis"] = result
                 def install(label, version, lock):
                     base = interpreters[version]
                     actual = capture([base, "-c", "import sys; print('%d.%d' % sys.version_info[:2])"])
@@ -270,6 +452,7 @@ def main(argv=None):
                     "resolve-runtime": lambda: resolve("requirements.in", LOCKS[0]),
                     "resolve-dev": lambda: resolve("requirements-dev.in", LOCKS[1], LOCKS[0]),
                     "reproducibility": reproducibility,
+                    "impact-analysis": impact,
                     **{f"runtime-{v}": lambda v=v: runtime(v) for v in VERSIONS},
                     **{f"test-{v}": lambda v=v: test(v) for v in VERSIONS},
                     **{f"audit-{v}": lambda v=v: audit(v) for v in VERSIONS},
