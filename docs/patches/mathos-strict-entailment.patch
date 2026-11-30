@@ -1,0 +1,111 @@
+diff --git a/mathos/tga_theorem.py b/mathos/tga_theorem.py
+index 3a4fae2..93139cb 100644
+--- a/mathos/tga_theorem.py
++++ b/mathos/tga_theorem.py
+@@ -21,7 +21,7 @@ MAX_NODES = 256
+ 
+ 
+ def parse_spec(raw):
+-    if not isinstance(raw, dict) or set(raw) != {"schema", "claims", "premises", "goal"} or raw["schema"] != 1:
++    if not isinstance(raw, dict) or set(raw) != {"schema", "claims", "premises", "goal"} or type(raw["schema"]) is not int or raw["schema"] != 1:
+         raise ValueError("expected schema 1 with claims, premises and goal")
+     claims = raw["claims"]
+     if not isinstance(claims, dict) or not claims or len(claims) > MAX_NODES:
+@@ -33,7 +33,7 @@ def parse_spec(raw):
+         if set(node) != {"state", "routes"}:
+             raise ValueError("each claim requires exactly state and routes")
+         state, routes = node["state"], node["routes"]
+-        if state not in {"open", "established_external", "derived"} or not isinstance(routes, list):
++        if not isinstance(state, str) or state not in {"open", "established_external", "derived"} or not isinstance(routes, list):
+             raise ValueError("invalid claim state or routes")
+         if state == "derived":
+             if not routes or any(not isinstance(route, list) or not route for route in routes):
+@@ -137,12 +137,25 @@ def decide(raw):
+     }
+ 
+ 
++def _same_json_value(actual, expected):
++    """Compare decoded JSON values without Python's numeric type coercions."""
++    if type(actual) is not type(expected):
++        return False
++    if isinstance(expected, dict):
++        return actual.keys() == expected.keys() and all(
++            _same_json_value(actual[key], value) for key, value in expected.items())
++    if isinstance(expected, list):
++        return len(actual) == len(expected) and all(
++            _same_json_value(a, b) for a, b in zip(actual, expected))
++    return actual == expected
++
++
+ def verify(raw, certificate):
+     """Independently replay the decision from input and compare all certificate fields."""
+     if not isinstance(certificate, dict):
+         raise ValueError("certificate must be an object")
+     expected = decide(raw)
+-    if certificate != expected:
++    if not _same_json_value(certificate, expected):
+         raise ValueError("certificate disagrees with exhaustive graph semantics")
+     return {
+         "verified": True,
+diff --git a/tests/test_tga_theorem.py b/tests/test_tga_theorem.py
+index 01a12a9..2e22d80 100644
+--- a/tests/test_tga_theorem.py
++++ b/tests/test_tga_theorem.py
+@@ -79,6 +79,57 @@ class FiniteTGATheoremTests(unittest.TestCase):
+         with self.assertRaises(ValueError):
+             verify(spec(), result)
+ 
++    def test_reject_numeric_schema_aliases(self):
++        for value in (True, 1.0, False, "1"):
++            case = spec()
++            case["schema"] = value
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                decide(case)
++
++    def test_reject_invalid_state_type(self):
++        for value in ([], {}, 1, None):
++            case = spec()
++            case["claims"]["a"]["state"] = value
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                decide(case)
++
++    def test_reject_certificate_numeric_aliases(self):
++        for field, value in (("kernel_checked", 0),
++                             ("mathematical_theorem_certified", 0.0),
++                             ("assignments_checked", 4.0),
++                             ("premise_satisfying_assignments_checked", 2.0),
++                             ("assignments_checked", float("nan"))):
++            result = decide(spec())
++            result[field] = value
++            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
++                verify(spec(), result)
++
++    def test_reject_nested_countermodel_alias_and_non_json_sequence(self):
++        case = spec()
++        case["premises"] = []
++        result = decide(case)
++        result["countermodel"]["a"] = 0
++        with self.assertRaises(ValueError):
++            verify(case, result)
++        result = decide(spec())
++        result["premises"] = tuple(result["premises"])
++        with self.assertRaises(ValueError):
++            verify(spec(), result)
++
++    def test_cli_rejects_type_altered_certificate(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            source, cert = root / "input.json", root / "certificate.json"
++            source.write_text(json.dumps(spec()), encoding="utf-8")
++            result = decide(spec())
++            result["kernel_checked"] = 0
++            cert.write_text(json.dumps(result), encoding="utf-8")
++            run = subprocess.run([sys.executable, "-m", "mathos.tga_theorem", "verify",
++                                  str(source), str(cert)], capture_output=True, text=True)
++            self.assertEqual(run.returncode, 2)
++            self.assertIn("certificate disagrees", run.stderr)
++            self.assertEqual(run.stdout, "")
++
+     def test_wrong_spec_fails_replay(self):
+         result = decide(spec())
+         case = spec()
