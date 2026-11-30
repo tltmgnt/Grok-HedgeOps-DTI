@@ -1,4 +1,5 @@
 """Bounded, advisory resource planning for authored completion routes."""
+from . import strict_equal
 import hashlib
 import json
 import re
@@ -80,7 +81,7 @@ def plan(routes, tasks, mandatory, budget, used, reserve):
 
 
 def replay(routes, tasks, mandatory, budget, used, reserve, submitted):
-    if submitted != plan(routes, tasks, mandatory, budget, used, reserve):
+    if not strict_equal(submitted, plan(routes, tasks, mandatory, budget, used, reserve)):
         raise ValueError('Resource report mismatch')
     return True
 

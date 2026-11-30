@@ -1,4 +1,5 @@
 """Bounded finite relational recovery benchmark, not a homology computation."""
+from . import strict_equal
 from hashlib import sha256
 from itertools import combinations, product
 import json
@@ -86,6 +87,6 @@ def analyze(model):
 
 
 def replay(model, report):
-    if report != analyze(model):
+    if not strict_equal(report, analyze(model)):
         raise ValueError('Structural report mismatch')
     return True

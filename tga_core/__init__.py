@@ -12,6 +12,25 @@ def fingerprint(value):
                                      allow_nan=False).encode()).hexdigest()
 
 
+def strict_equal(actual, expected):
+    """Compare decoded JSON without Boolean/numeric or container aliases."""
+    if type(actual) is not type(expected):
+        return False
+    if type(expected) is dict:
+        return (all(type(k) is str for k in actual) and
+                all(type(k) is str for k in expected) and
+                actual.keys() == expected.keys() and
+                all(strict_equal(actual[k], expected[k]) for k in expected))
+    if type(expected) is list:
+        return len(actual) == len(expected) and all(strict_equal(a, b) for a, b in zip(actual, expected))
+    if type(expected) is float:
+        try:
+            return json.dumps(actual, allow_nan=False) == json.dumps(expected, allow_nan=False)
+        except ValueError:
+            return False
+    return type(expected) in (str, int, bool, type(None)) and actual == expected
+
+
 def timestamp(value):
     if not isinstance(value, str):
         raise ValueError("Timestamp must be text")
@@ -120,7 +139,7 @@ def analyze(model, asof, engine):
 def replay(model, asof, submitted, engine):
     from tools.tga_workbench import verify
     expected = analyze(model, asof, engine)
-    if submitted != expected:
+    if not strict_equal(submitted, expected):
         raise ValueError("Report differs from current model or was modified")
     report = expected["report"]
     verify(report["input"]["snapshot"]["mathos_model"], report["native"], engine)
