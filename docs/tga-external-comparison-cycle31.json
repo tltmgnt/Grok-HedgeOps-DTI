@@ -1,0 +1,23 @@
+{
+  "report": {
+    "empirical_validation": false,
+    "execution_authorized": false,
+    "forecast_models": 60,
+    "full_repository_verified": false,
+    "h0_mst_cases": 80,
+    "h1_rank_pairs": 778,
+    "independent_reviewer_verified": false,
+    "library_versions": {
+      "networkx": "3.6.1",
+      "scikit-learn": "1.8.0",
+      "sympy": "1.14.0"
+    },
+    "release_disposition": "HOLD",
+    "schema": "tga-external-comparison/1",
+    "scope": "Synthetic fixtures; external primitives, not full independent persistent homology engine",
+    "score_comparisons": 600,
+    "seed": 3101,
+    "status": "PASS"
+  },
+  "sha256": "80fe0f6de3fc3e2e00e19716a2724ef67e701734f49c88b3e29dc4f05e7bf06e"
+}
