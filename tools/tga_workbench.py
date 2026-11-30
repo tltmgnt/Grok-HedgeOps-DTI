@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import subprocess
 import sys
 import time
+import types
+import uuid
 
 MATHOS_REVISION = "65f3925ea9c98acc8b54774c72d4300766ffdbf3"
 MAX_BYTES = 512 * 1024
@@ -24,6 +27,61 @@ def unique(pairs):
     return result
 
 
+# Exact source bytes from the documented MathOS revision; no general imports
+# from the checkout, ignored bytecode or alternate package paths are used.
+NATIVE_SOURCES = (
+    ("", "mathos/__init__.py", "e92f29f1379b38e638e43bde7d3969896157184d77d571a8546ae3ca125521c9", True),
+    (".proof_analysis.gap_analysis", "mathos/proof_analysis/gap_analysis.py", "3fec17c2113938cbdb04fe8f4064680fe39eddd58b2b4d0d18bb266e6589564d", False),
+    (".proof_analysis", "mathos/proof_analysis/__init__.py", "0e8d970d871f4081bf147b354afa665b01f2bfb75b0a64e311df4c94fc864403", True),
+    (".proof_analysis.certification_audit", "mathos/proof_analysis/certification_audit.py", "b30ef708b1ee6a42e4232e97a60639480af586b35ecf7d1966e59cd7f969441f", False),
+    (".proof_analysis.tga_engine", "mathos/proof_analysis/tga_engine.py", "5ae09b1e9c100619dd6777c9355c88c74008c26556f1aa4ea38f24569faa48fc", False),
+    (".proof_analysis.tga_level6", "mathos/proof_analysis/tga_level6.py", "5aff7e6c5528c1cd47e469cd2dcbb721db71a7b99cd633866718db10afde52bb", False),
+    (".tga_theorem", "mathos/tga_theorem.py", "a51ac7448521b6041bbea131bf547ac88f8d529aa08280198c702b67834290f5", False),
+)
+
+
+def load_verified_sources(root):
+    """Verify every pinned byte before compiling; private namespace, not a sandbox."""
+    root = Path(root).resolve(strict=True)
+    sources = []
+    for suffix, relative, digest, package in NATIVE_SOURCES:
+        path = root / relative
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError("Unexpected native source path: " + relative)
+        with path.open("rb") as stream:
+            data = stream.read(256 * 1024 + 1)
+        if len(data) > 256 * 1024 or hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError("Native source fingerprint mismatch: " + relative)
+        sources.append((suffix, path, data, package))
+    prefix = "_hedgeops_mathos_" + uuid.uuid4().hex
+    modules = {}
+    try:
+        # Register the complete package graph first, with no filesystem search path.
+        for suffix, path, _, package in sources:
+            name = prefix + suffix
+            module = types.ModuleType(name)
+            module.__file__ = str(path)
+            module.__package__ = name if package else name.rpartition(".")[0]
+            if package:
+                module.__path__ = []
+            modules[suffix] = module
+            sys.modules[name] = module
+        for suffix, module in modules.items():
+            if suffix:
+                parent, _, child = suffix.rpartition(".")
+                setattr(modules[parent], child, module)
+        for suffix, path, data, _ in sources:
+            exec(compile(data, str(path), "exec", dont_inherit=True), modules[suffix].__dict__)
+    except BaseException:
+        for module in modules.values():
+            if sys.modules.get(module.__name__) is module:
+                del sys.modules[module.__name__]
+        raise
+    return tuple(modules[suffix] for suffix in (
+        ".proof_analysis.gap_analysis", ".proof_analysis.tga_level6",
+        ".proof_analysis.tga_engine", ".tga_theorem"))
+
+
 def load_mathos(root):
     """Operator-selected trusted code only; never download or install anything."""
     root = Path(root).resolve(strict=True)
@@ -37,13 +95,7 @@ def load_mathos(root):
         raise ValueError("Checkout the documented MathOS revision first")
     if git("status", "--porcelain", "--untracked-files=all", "--", "mathos"):
         raise ValueError("MathOS source tree must be clean")
-    sys.path.insert(0, str(root))
-    from mathos.proof_analysis import gap_analysis, tga_level6, tga_engine
-    from mathos import tga_theorem
-    for module in (gap_analysis, tga_level6, tga_engine, tga_theorem):
-        if not Path(module.__file__).resolve().is_relative_to(root):
-            raise ValueError("Unexpected MathOS module location")
-    return gap_analysis, tga_level6, tga_engine, tga_theorem
+    return load_verified_sources(root)
 
 
 def graph_from_model(model, engine):
