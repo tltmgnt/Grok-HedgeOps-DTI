@@ -32,6 +32,93 @@ GRAPH = {
 }
 
 
+# Classification is diagnostic only: no category can override a failed gate.
+REPAIR_GUIDANCE = {
+    "artifact-integrity": "Quarantine the candidate; verify approved artifact provenance and regenerate hashes using the pinned compiler.",
+    "security-policy": "Stop and inspect the security finding or policy violation; never bypass the audit or immutable pins.",
+    "security-review": "Determine whether the audit failed operationally or found a vulnerability; require a successful rerun.",
+    "python-compatibility": "Inspect Requires-Python and wheel availability; resolve universal locks without removing supported interpreters.",
+    "dependency-resolution": "Inspect dependency constraints and available wheels; regenerate runtime then constrained development locks.",
+    "lock-reproducibility": "Reconcile manifest and locks with the approved compiler; review the complete generated diff.",
+    "evidence-integrity": "Recompute independent evidence and inspect the verification mismatch before accepting any result.",
+    "api-contract": "Inspect the provider-specific request and response contract; reproduce with offline mocks before any live test.",
+    "software-regression": "Reproduce the failing test in an isolated environment; propose a separately reviewed code fix.",
+    "environment": "Repair the isolated runner, toolchain or connectivity; rerun the same gate without weakening policy.",
+    "manifest-policy": "Review the requested SDK floor and manifest format; do not force a downgrade or broaden scope.",
+    "unknown": "Inspect the original failure and obtain additional evidence before selecting a repair.",
+}
+
+
+class StepFailure(RuntimeError):
+    """A failed command with bounded diagnostic evidence and no raw log in its message."""
+
+    def __init__(self, step, error, log_path):
+        super().__init__(step)
+        self.step = step
+        self.error = error
+        self.log_path = log_path
+
+
+def classify_failure(step, error, log=""):
+    """Use explicit signals and stage context; never execute instructions from logs."""
+    clean = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", log).lower()
+    def matches(pattern):
+        return re.search(pattern, clean) is not None
+    if matches(r"do not match the hashes|hash mismatch|hashes are required|missing artifact hashes|hash verification failed"):
+        category, rule = "artifact-integrity", "hash-failure"
+    elif matches(r"\b(?:cve-\d{4}-\d+|ghsa-[a-z0-9]+-[a-z0-9]+-[a-z0-9]+|pysec-\d{4}-\d+)\b|found [1-9]\d* known vulnerabilit|action reference is not an immutable commit|inconsistent action commits"):
+        category, rule = "security-policy", "security-indicator"
+    elif matches(r"journal integrity check failed|disagrees with independent flood|requires independently verified fixture evidence|evidence integrity check failed"):
+        category, rule = "evidence-integrity", "verification-mismatch"
+    elif isinstance(error, subprocess.TimeoutExpired):
+        category, rule = "environment", "command-timeout"
+    elif matches(r"temporary failure in name resolution|connection refused|connection reset|network is unreachable|certificate verify failed|read timed out|no space left on device"):
+        category, rule = "environment", "runner-or-network"
+    elif matches(r"requires-python|requires a different python version|requires python [><=]"):
+        category, rule = "python-compatibility", "python-version-indicator"
+    elif matches(r"no matching distribution found|could not find a version that satisfies|resolutionimpossible|no solution found|dependencies conflict|conflicting dependencies"):
+        category, rule = "dependency-resolution", "resolution-indicator"
+    elif matches(r"sdk planner (?:response did not complete|refused|returned an unexpected output item|returned an invalid experiment|must return exactly one text output)|unexpected keyword argument.*(?:background|response_format|max_output_tokens)"):
+        category, rule = "api-contract", "provider-contract-indicator"
+    elif step.startswith("audit-"):
+        category, rule = "security-review", "audit-gate-failed"
+    elif step == "prepare-manifest":
+        category, rule = "manifest-policy", "manifest-gate-failed"
+    elif step in ("reproducibility", "regenerate-check"):
+        category, rule = "lock-reproducibility", "regeneration-gate-failed"
+    elif step.endswith("-sdk-contract"):
+        category, rule = "api-contract", "contract-suite-failed"
+    elif step.endswith(("-pytest", "-offline", "-imports")):
+        category, rule = "software-regression", "test-or-import-gate-failed"
+    elif step.endswith("-policy"):
+        category, rule = "security-review", "policy-gate-failed"
+    elif isinstance(error, OSError):
+        category, rule = "environment", "os-error"
+    else:
+        category, rule = "unknown", "insufficient-evidence"
+    return {"category": category, "rule": rule, "step": step,
+            "error_type": type(error).__name__, "recommendation": REPAIR_GUIDANCE[category],
+            "disposition": "blocked-pending-review"}
+
+
+def describe_failure(step, exc):
+    if isinstance(exc, StepFailure):
+        # Read at most 128 KiB from the end of the local log; never echo log data.
+        try:
+            with exc.log_path.open("rb") as stream:
+                stream.seek(0, os.SEEK_END)
+                stream.seek(max(0, stream.tell() - 131072))
+                tail = stream.read(131072).decode("utf-8", errors="replace")
+        except OSError:
+            tail = ""
+        result = classify_failure(exc.step, exc.error, tail)
+        result["log"] = exc.log_path.name
+        if isinstance(exc.error, subprocess.CalledProcessError):
+            result["exit_code"] = exc.error.returncode
+        return result
+    return classify_failure(step, exc)
+
+
 def execute_graph(graph, actions):
     """Record independently verifiable outcomes; never run a blocked descendant."""
     results = {}
@@ -42,8 +129,8 @@ def execute_graph(graph, actions):
             continue
         try:
             actions[node]()
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-            results[node] = {"status": "failed", "error": str(exc)}
+        except Exception as exc:
+            results[node] = {"status": "failed", "failure": describe_failure(node, exc)}
         else:
             results[node] = {"status": "passed"}
     return results
@@ -107,9 +194,13 @@ def main(argv=None):
                    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
                    "UV_NO_CONFIG": "1", "GIT_CONFIG_NOSYSTEM": "1"}
             def run(label, command, cwd=checkout):
-                with (output / f"{label}.log").open("w") as log:
-                    subprocess.run(command, cwd=cwd, env=env, stdout=log,
-                                   stderr=subprocess.STDOUT, check=True, timeout=1800)
+                log_path = output / f"{label}.log"
+                try:
+                    with log_path.open("w") as log:
+                        subprocess.run(command, cwd=cwd, env=env, stdout=log,
+                                       stderr=subprocess.STDOUT, check=True, timeout=1800)
+                except (OSError, subprocess.SubprocessError) as exc:
+                    raise StepFailure(label, exc, log_path) from exc
             def capture(command, cwd=checkout):
                 return subprocess.check_output(command, cwd=cwd, env=env,
                                                timeout=60, text=True).strip()
@@ -156,6 +247,8 @@ def main(argv=None):
                     run(f"{label}-policy", [py, "scripts/check_dependency_policy.py"])
                     run(f"{label}-pytest", [py, "-m", "pytest", "tests/", "-q"])
                     run(f"{label}-offline", [py, "release_check.py", "--verbose"])
+                    run(f"{label}-sdk-contract", [py, "-m", "unittest", "discover", "-s",
+                        "curriculum/terrain_market_resilience", "-p", "test_sensitivity_agent.py"])
                     test_envs[version] = py
                 def runtime(version):
                     label = f"runtime-{version}"
@@ -187,13 +280,14 @@ def main(argv=None):
                     report["status"] = "candidate-ready-for-review"
             finally:
                 run("cleanup", [git, "worktree", "remove", "--force", str(checkout)], ROOT)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+    except Exception as exc:
         report["status"] = "failed"
-        report["error"] = str(exc)
+        report["failure"] = describe_failure("orchestration", exc)
         report.pop("patch_sha256", None)
         report.pop("candidate_hashes", None)
         (output / "repair.patch").unlink(missing_ok=True)
     finally:
+        report["failure_classification_version"] = 1
         report["finished_at"] = datetime.now(timezone.utc).isoformat()
         (output / "evidence.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report["status"], output)
