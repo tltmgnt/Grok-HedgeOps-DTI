@@ -7,13 +7,22 @@ import commercial_review as review
 import pilot_scope as scope
 
 
-def build(mathos_root):
+def build_bundle(mathos_root):
+    """Return the reviewed evidence, scenario and matching rendered HTML."""
     evidence = review.build(mathos_root)
     if not review.replay(evidence, mathos_root):
         raise ValueError("Review replay failed")
     scenario = scope.build(scope.DEFAULT)
     if not scope.replay(scenario):
         raise ValueError("Scenario replay failed")
+    return evidence, scenario, _render(evidence, scenario)
+
+
+def build(mathos_root):
+    return build_bundle(mathos_root)[2]
+
+
+def _render(evidence, scenario):
     r = evidence["report"]
     s = scenario["report"]
     p = r["pilot"]["report"]

@@ -8,9 +8,6 @@ from pathlib import Path
 import tempfile
 import zipfile
 
-import commercial_pilot as pilot
-import commercial_review as review
-import pilot_scope as scope
 import customer_demo as demo
 import launch_readiness as launch
 
@@ -37,14 +34,12 @@ def json_bytes(value):
 
 def build(mathos_root):
     # Generate known synthetic content; never walk or copy a user directory.
-    entries = {'review.json': json_bytes(review.build(mathos_root)),
-               'pilot-scenario.json': json_bytes(scope.build(scope.DEFAULT)),
-               'customer-demo.html': (demo.build(mathos_root) + '\n').encode('utf-8')}
-    with tempfile.TemporaryDirectory(prefix='remetheon-preview-') as tmp:
-        root = Path(tmp)
-        for name, data in entries.items():
-            (root / name).write_bytes(data)
-        audit = launch.audit(root, mathos_root)
+    evidence, scenario, page = demo.build_bundle(mathos_root)
+    entries = {'review.json': json_bytes(evidence),
+               'pilot-scenario.json': json_bytes(scenario),
+               'customer-demo.html': (page + '\n').encode('utf-8')}
+    # A separate reconstruction audits the exact serialized bytes; no staging I/O.
+    audit = launch.audit_bytes(entries, mathos_root)
     if audit['report']['launch_disposition'] != 'HOLD' or audit['report']['launch_authorized'] is not False:
         raise ValueError('Unexpected launch state')
     entries['launch-audit.json'] = json_bytes(audit)

@@ -30,14 +30,21 @@ AFTER_APPROVAL = {
 def audit(directory, mathos_root):
     directory = Path(directory)
     raw = {name: pilot.read_bounded(directory / name) for name in FILES}
+    return audit_bytes(raw, mathos_root)
+
+
+def audit_bytes(raw, mathos_root):
+    """Reconstruct independently; no caller-supplied trusted expected values."""
+    if set(raw) != set(FILES) or any(type(data) is not bytes or len(data) > pilot.MAX_BYTES for data in raw.values()):
+        raise ValueError('Expected three bounded artifact byte strings')
     packet = json.loads(raw[FILES[0]], object_pairs_hook=pilot.unique)
     scenario = json.loads(raw[FILES[1]], object_pairs_hook=pilot.unique)
-    if not review.replay(packet, mathos_root):
+    expected_review, expected_scenario, page = demo.build_bundle(mathos_root)
+    if pilot.canonical(packet) != pilot.canonical(expected_review):
         raise ValueError('Review packet mismatch')
-    if not scope.replay(scenario) or pilot.canonical(scenario) != pilot.canonical(scope.build(scope.DEFAULT)):
+    if pilot.canonical(scenario) != pilot.canonical(expected_scenario):
         raise ValueError('Default pilot scenario mismatch')
-    expected = (demo.build(mathos_root) + '\n').encode('utf-8')
-    if raw[FILES[2]] != expected:
+    if raw[FILES[2]] != (page + '\n').encode('utf-8'):
         raise ValueError('Customer demonstration mismatch')
     report = {'schema': 'launch-audit/1', 'kind': 'SYNTHETIC_ONLY',
               'artifacts': {name: hashlib.sha256(raw[name]).hexdigest() for name in FILES},
