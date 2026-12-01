@@ -9,7 +9,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
-import types
+from importlib import import_module
+from importlib.util import module_from_spec, spec_from_file_location
 import uuid
 
 MATHOS_REVISION = "65f3925ea9c98acc8b54774c72d4300766ffdbf3"
@@ -43,7 +44,6 @@ NATIVE_SOURCES = (
 def load_verified_sources(root):
     """Verify every pinned byte before compiling; private namespace, not a sandbox."""
     root = Path(root).resolve(strict=True)
-    sources = []
     for suffix, relative, digest, package in NATIVE_SOURCES:
         path = root / relative
         if path.resolve(strict=True) != path or not path.is_file():
@@ -52,34 +52,23 @@ def load_verified_sources(root):
             data = stream.read(256 * 1024 + 1)
         if len(data) > 256 * 1024 or hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("Native source fingerprint mismatch: " + relative)
-        sources.append((suffix, path, data, package))
     prefix = "_hedgeops_mathos_" + uuid.uuid4().hex
-    modules = {}
+    # Import only the package distributed with this application. Its private
+    # package path never includes the checkout supplied for comparison.
+    init = Path(__file__).resolve().parent / "_reviewed/mathos/__init__.py"
+    spec = spec_from_file_location(prefix, init)
+    package = module_from_spec(spec)
+    sys.modules[prefix] = package
     try:
-        # Register the complete package graph first, with no filesystem search path.
-        for suffix, path, _, package in sources:
-            name = prefix + suffix
-            module = types.ModuleType(name)
-            module.__file__ = str(path)
-            module.__package__ = name if package else name.rpartition(".")[0]
-            if package:
-                module.__path__ = []
-            modules[suffix] = module
-            sys.modules[name] = module
-        for suffix, module in modules.items():
-            if suffix:
-                parent, _, child = suffix.rpartition(".")
-                setattr(modules[parent], child, module)
-        for suffix, path, data, _ in sources:
-            exec(compile(data, str(path), "exec", dont_inherit=True), modules[suffix].__dict__)
+        spec.loader.exec_module(package)
+        return tuple(import_module(prefix + suffix) for suffix in (
+            ".proof_analysis.gap_analysis", ".proof_analysis.tga_level6",
+            ".proof_analysis.tga_engine", ".tga_theorem"))
     except BaseException:
-        for module in modules.values():
-            if sys.modules.get(module.__name__) is module:
-                del sys.modules[module.__name__]
+        for name in tuple(sys.modules):
+            if name == prefix or name.startswith(prefix + "."):
+                sys.modules.pop(name, None)
         raise
-    return tuple(modules[suffix] for suffix in (
-        ".proof_analysis.gap_analysis", ".proof_analysis.tga_level6",
-        ".proof_analysis.tga_engine", ".tga_theorem"))
 
 
 def load_mathos(root):
