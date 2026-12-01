@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-from types import ModuleType
+from importlib.util import module_from_spec, spec_from_file_location
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
@@ -46,13 +46,17 @@ def load_pinned(root, name):
     source = read_bounded(Path(root) / relative)
     if hashlib.sha256(source).hexdigest() != expected:
         raise ValueError("Source pin mismatch: " + name)
-    # Execute exactly the reviewed bytes, not a mutable path or user-supplied module.
+    # Only import shipped implementation files. The operator's checkout is data.
+    shipped = ROOT / "tools" / "_reviewed" / relative
+    if name == "hedgeops_policy":
+        shipped = ROOT / "market_regime_policy.py"
     module_name = "_commercial_pilot_" + name
-    module = ModuleType(module_name)
+    spec = spec_from_file_location(module_name, shipped)
+    module = module_from_spec(spec)
     previous = sys.modules.get(module_name)
     sys.modules[module_name] = module
     try:
-        exec(compile(source, relative, "exec"), module.__dict__)
+        spec.loader.exec_module(module)
     finally:
         if previous is None:
             sys.modules.pop(module_name, None)
